@@ -145,6 +145,46 @@ test("archived observations are limited to one per actual source month", async (
   }
 });
 
+test("collectArchivedObservations skips items missing from a capture", async () => {
+  const captures = [
+    makeCapture("20250126194208"),
+    makeCapture("20250226194208")
+  ];
+  const partialRows = MODULE_CONFIGS.slice(1).map((config, index) => (
+    `<tr><td>${config.current.item}</td><td>1</td><td>1</td><td>1</td><td>1</td><td>${200 + index * 100}</td></tr>`
+  )).join("");
+  const pages = new Map([
+    ["20250126194208", makeArchiveHtml("Jan.15 2025 14:40", [100, 200, 300])],
+    ["20250226194208", `<div>Last Update: Feb.10 2025 14:40 (GMT+8)</div><table><tbody>${partialRows}</tbody></table>`]
+  ]);
+  const records = await collectArchivedObservations(captures, {
+    fetchPage: async (url) => pages.get(url.match(/\/web\/(\d{14})id_\//)[1]),
+    pause: async () => {}
+  });
+  assert.equal(records.length, 2 * MODULE_CONFIGS.length - 1);
+  assert.deepEqual(
+    records
+      .filter((record) => record.configId === MODULE_CONFIGS[0].id)
+      .map((record) => record.capture.timestamp),
+    ["20250126194208"]
+  );
+});
+
+test("collectArchivedObservations still fails on invalid rows", async () => {
+  const captures = [makeCapture("20250126194208")];
+  const invalidRows = MODULE_CONFIGS.map((config) => (
+    `<tr><td>${config.current.item}</td><td>1</td><td>1</td><td>1</td><td>1</td><td>-</td></tr>`
+  )).join("");
+  const html = `<div>Last Update: Jan.15 2025 14:40 (GMT+8)</div><table><tbody>${invalidRows}</tbody></table>`;
+  await assert.rejects(
+    collectArchivedObservations(captures, {
+      fetchPage: async () => html,
+      pause: async () => {}
+    }),
+    /session average is invalid.*20250126194208/
+  );
+});
+
 test("mergeMonthlyBackfill preserves daily points and direct same-day observations", () => {
   const existing = makeExisting();
   const config = MODULE_CONFIGS[0];

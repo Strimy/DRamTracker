@@ -10,6 +10,23 @@ const { findPriceRow } = require("./src/html");
 const CDX_ENDPOINT = "https://web.archive.org/cdx/search/cdx";
 const ARCHIVE_ENDPOINT = "https://web.archive.org/web/";
 const REQUEST_DELAY_MS = 1000;
+// Browser headers captured from a successful Wayback Machine capture request.
+// Omitted: Host (derived from the URL by fetch) and Sec-Fetch-Mode (undici
+// rewrites it to "cors"; only browser navigations can send "navigate").
+const WAYBACK_HEADERS = {
+  "user-agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0",
+  accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "accept-language": "en-US,en;q=0.9",
+  "accept-encoding": "gzip, deflate, br, zstd",
+  connection: "keep-alive",
+  cookie: "wb-p-SERVER=wwwb-app231",
+  "upgrade-insecure-requests": "1",
+  "sec-fetch-dest": "document",
+  "sec-fetch-site": "none",
+  "sec-fetch-user": "?1",
+  priority: "u=0, i",
+  te: "trailers"
+};
 const MODULE_CONFIGS = SERIES.filter((config) => config.category === "modules");
 
 function delay(milliseconds) {
@@ -18,10 +35,7 @@ function delay(milliseconds) {
 
 async function fetchText(url) {
   const response = await fetch(url, {
-    headers: {
-      accept: "application/json, text/html",
-      "user-agent": "DRamTracker/1.0 (+https://github.com/Strimy/DRamTracker)"
-    },
+    headers: WAYBACK_HEADERS,
     signal: AbortSignal.timeout(30000)
   });
   if (!response.ok) {
@@ -146,7 +160,11 @@ async function collectArchivedObservations(captures, options = {}) {
       try {
         observation = findPriceRow(html, config.current.item);
       } catch (error) {
-        throw new Error(`${error.message} in Wayback capture ${archiveUrl}`);
+        if (!error.message.startsWith("DRAMeXchange item was not found")) {
+          throw new Error(`${error.message} in Wayback capture ${archiveUrl}`);
+        }
+        console.warn(`Skipping missing item in Wayback capture ${archiveUrl}: ${error.message}`);
+        continue;
       }
       records.push({
         configId: config.id,
@@ -330,5 +348,6 @@ module.exports = {
   parseCaptureTimestamp,
   parseCdxPayload,
   selectMonthlyCaptures,
-  selectSourceMonthPoints
+  selectSourceMonthPoints,
+  WAYBACK_HEADERS
 };
