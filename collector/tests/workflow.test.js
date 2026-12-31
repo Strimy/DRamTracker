@@ -26,6 +26,22 @@ test("pricing workflow schedule runs six times per day", () => {
   assert.equal(hours.length, 6);
 });
 
+test("pricing workflow pushes the live branch directly without creating PRs", () => {
+  assert.match(workflow, /git merge --no-edit origin\/main/);
+  assert.match(workflow, /git add -- frontend\/data\/prices\.js/);
+  assert.match(workflow, /git commit -m "data: update DRAM prices"/);
+  assert.match(workflow, /run: git push origin "\$BRANCH"/);
+  assert.doesNotMatch(workflow, /pull-requests: write|gh pr |GITHUB_OUTPUT|steps\.commit/);
+  assert.doesNotMatch(workflow, /git push[^\n]*main/);
+});
+
+test("live branch push is not gated on a price change", () => {
+  const pushStep = workflow.split("- name: Push live branch")[1];
+  assert.ok(pushStep);
+  assert.doesNotMatch(pushStep, /if:/);
+  assert.match(pushStep, /run: git push origin "\$BRANCH"/);
+});
+
 test("Pages workflow publishes the frontend directory as the site root", () => {
   assert.match(pagesWorkflow, /- vibe\/daily-pricing-data/);
   assert.match(pagesWorkflow, /workflow_dispatch:/);

@@ -9,7 +9,7 @@ Track daily DRAM spot prices, compare recent market movement, and visualize pric
 | `frontend/` | Static HTML, CSS, and JavaScript dashboard. No framework, backend, package install, or build step. |
 | `collector/` | Backfill and current-price collector. Validates observations and atomically regenerates the frontend data file. |
 | `frontend/data/prices.js` | Generated pricing dataset loaded directly with a classic `<script>` tag. Do not edit it manually. |
-| `.github/workflows/` | CI, scheduled pricing-data pull request automation, and Pages deployment. |
+| `.github/workflows/` | CI, scheduled live-branch pricing updates, and Pages deployment. |
 
 ## Run the frontend
 
@@ -79,15 +79,16 @@ Historical chip data: [DDRWatcher](https://ddrwatcher.com/). Current exact-produ
 
 ## Scheduled updates
 
-`.github/workflows/update-prices.yml` runs six times per day at 00:00, 04:00, 08:00, 12:00, 16:00, and 20:00 UTC (`0 */4 * * *`), and can also be started manually with **Run workflow**. The schedule takes effect when the workflow is on `main`. It retrieves prices and runs all checks; runs with no price changes do not commit or open a pull request. When data changes:
+`.github/workflows/update-prices.yml` runs six times per day at 00:00, 04:00, 08:00, 12:00, 16:00, and 20:00 UTC (`0 */4 * * *`), and can also be started manually with **Run workflow**. The schedule takes effect when the workflow is on `main`. Each run:
 
-1. Commits `frontend/data/prices.js` to `vibe/daily-pricing-data`.
-2. Pushes without force and opens a pull request against `main`, or updates the existing open pull request by pushing to its branch.
-3. Leaves `main` untouched until a maintainer merges the data pull request.
+1. Checks out `vibe/daily-pricing-data` and merges `origin/main` into it, bringing code changes to the live branch while preserving its newer data.
+2. Retrieves current prices and runs all checks.
+3. Commits `frontend/data/prices.js` only when a price changed.
+4. Pushes the live branch without force, including any merge commit even when prices did not change.
 
-Every push to `vibe/daily-pricing-data` also triggers the Pages workflow, publishing the latest frontend and pricing data at the site root.
+The automation never creates pull requests and never pushes to `main`. If neither prices nor the merge changed anything, it creates no commit and the push reports that the branch is up to date. Every push to `vibe/daily-pricing-data` triggers the Pages workflow, publishing the latest frontend and pricing data at the site root.
 
-The update-prices workflow needs the default `GITHUB_TOKEN` with `contents: write` and `pull-requests: write`. It does not use stored credentials or push directly to `main`.
+To move the latest data back into the code branch, a maintainer can manually merge `vibe/daily-pricing-data` into `main`. The update-prices workflow needs only the default `GITHUB_TOKEN` with `contents: write`; it does not use stored credentials.
 
 ## Movement calculations
 
@@ -114,4 +115,4 @@ npm test
 npm run check
 ```
 
-The tests cover HTML parsing, GMT+8 conversion, DDRWatcher mapping, exact module rows, category validation and filtering, current-only series insertion, data validation, atomic JavaScript round-trips, same-day merging, no-op updates, frontend movement calculations, chart ranges, tab markup, Pages workflow configuration, and the generated dataset. Network access is only used by the explicit backfill/update commands, not by the test suite.
+The tests cover HTML parsing, GMT+8 conversion, DDRWatcher mapping, exact module rows, category validation and filtering, current-only series insertion, data validation, atomic JavaScript round-trips, same-day merging, no-op updates, frontend movement calculations, chart ranges, tab markup, pricing and Pages workflow configuration, and the generated dataset. Network access is only used by the explicit backfill/update commands, not by the test suite.

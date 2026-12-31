@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: dram-pricing-data
@@ -29,7 +28,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Prepare data branch
+      - name: Prepare live branch
         env:
           BRANCH: vibe/daily-pricing-data
         run: |
@@ -54,43 +53,17 @@ jobs:
           npm run check
 
       - name: Commit price changes
-        id: commit
-        env:
-          BRANCH: vibe/daily-pricing-data
         run: |
           set -euo pipefail
           if git diff --quiet -- frontend/data/prices.js; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No price changes detected."
-            exit 0
+          else
+            git add -- frontend/data/prices.js
+            git status --short
+            git commit -m "data: update DRAM prices"
           fi
-          git add -- frontend/data/prices.js
-          git status --short
-          git commit -m "data: update DRAM prices"
-          git push -u origin "$BRANCH"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Open or show data pull request
-        if: steps.commit.outputs.changed == 'true'
+      - name: Push live branch
         env:
           BRANCH: vibe/daily-pricing-data
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if [ "$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --head "$BRANCH" --json number --jq 'length')" -eq 0 ]; then
-            cat > /tmp/dram-pr-title.txt <<'EOF'
-          data: daily DRAM price update
-          EOF
-            cat > /tmp/dram-pr-body.md <<'EOF'
-          ## Summary
-          - Automated daily DRAM spot price update
-
-          ## Verification
-          - `node collector/update.js`
-          - `npm test`
-          - `npm run check`
-          EOF
-            gh pr create --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main --title "$(cat /tmp/dram-pr-title.txt)" --body-file /tmp/dram-pr-body.md
-          else
-            gh pr list --repo "$GITHUB_REPOSITORY" --state open --head "$BRANCH" --json url --jq '.[].url'
-          fi
+        run: git push origin "$BRANCH"
