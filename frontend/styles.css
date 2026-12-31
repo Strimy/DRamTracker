@@ -766,11 +766,6 @@ td:first-child {
 
   .chart-wrap {
     min-height: 220px;
-    overflow-x: auto;
-  }
-
-  #price-chart {
-    min-width: 620px;
   }
 
   .method-note {

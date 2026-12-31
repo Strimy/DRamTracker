@@ -6,6 +6,7 @@ const path = require("node:path");
 const frontendDirectory = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(frontendDirectory, "index.html"), "utf8");
 const app = fs.readFileSync(path.join(frontendDirectory, "app.js"), "utf8");
+const css = fs.readFileSync(path.join(frontendDirectory, "styles.css"), "utf8");
 
 test("every JavaScript element reference exists in the HTML", () => {
   const ids = [...app.matchAll(/getElementById\("([^"]+)"\)/g)].map((match) => match[1]);
@@ -22,4 +23,13 @@ test("the page loads only local classic scripts in dependency order", () => {
     assert.ok(fs.existsSync(path.join(frontendDirectory, source)), source);
   }
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css">/);
+});
+
+test("mobile chart shows the full range without horizontal clipping", () => {
+  const mobileStyles = css.split("@media (max-width: 600px)")[1];
+  const chartWrap = mobileStyles.match(/\.chart-wrap\s*\{([^}]*)\}/);
+  const priceChart = mobileStyles.match(/#price-chart\s*\{([^}]*)\}/);
+  assert.ok(chartWrap);
+  assert.doesNotMatch(chartWrap[1], /overflow-x/);
+  assert.ok(!priceChart || !/min-width/.test(priceChart[1]));
 });
