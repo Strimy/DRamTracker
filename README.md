@@ -62,7 +62,7 @@ Historical data: [DDRWatcher](https://ddrwatcher.com/). Current exact-product da
 
 ## Scheduled updates
 
-`.github/workflows/update-prices.yml` runs every day at 11:30 UTC and can also be started manually with **Run workflow**. It retrieves prices, runs all checks, and, when data changed:
+`.github/workflows/update-prices.yml` runs six times per day at 00:00, 04:00, 08:00, 12:00, 16:00, and 20:00 UTC (`0 */4 * * *`), and can also be started manually with **Run workflow**. The schedule takes effect when the workflow is on `main`. It retrieves prices and runs all checks; runs with no price changes do not commit or open a pull request. When data changes:
 
 1. Commits `frontend/data/prices.js` to `vibe/daily-pricing-data`.
 2. Pushes without force and opens a pull request against `main`, or updates the existing open pull request by pushing to its branch.

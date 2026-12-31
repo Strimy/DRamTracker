@@ -2,7 +2,7 @@ name: Update pricing data
 
 on:
   schedule:
-    - cron: "30 11 * * *"
+    - cron: "0 */4 * * *"
   workflow_dispatch:
 
 permissions:
