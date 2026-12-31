@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Daily DRAM spot prices, recent market movement, and interactive price history.">
+  <meta name="description" content="Daily DRAM chip and module spot prices, recent market movement, and interactive price history.">
   <meta name="theme-color" content="#0b1016">
   <title>DRamTracker — Daily DRAM pricing</title>
-  <link rel="stylesheet" href="./styles.css?v=ff4c207e7f18df9e">
+  <link rel="stylesheet" href="./styles.css?v=f6ce30133e935a76">
 </head>
 <body>
   <div class="page-shell">
@@ -27,7 +27,8 @@
         <p class="updated-line">Last data update <time id="last-updated">Loading…</time></p>
       </div>
 
-      <section class="overview-section" aria-labelledby="overview-title">
+      <div id="market-tabs" class="market-tabs" role="tablist" aria-label="Price category"></div>
+      <section id="market-panel" class="overview-section" role="tabpanel" aria-labelledby="overview-title">
         <h2 id="overview-title" class="sr-only">Market snapshot</h2>
         <div id="series-cards" class="series-grid"></div>
       </section>
@@ -88,7 +89,7 @@
   <noscript><div class="error-message">JavaScript is required to render the pricing dashboard.</div></noscript>
 
   <script src="./data/prices.js"></script>
-  <script src="./metrics.js?v=e5142217002ff400"></script>
-  <script src="./app.js?v=a88ad9f5ab2f0aa0"></script>
+  <script src="./metrics.js?v=0b2feb75db2058ac"></script>
+  <script src="./app.js?v=704b020ee1730171"></script>
 </body>
 </html>

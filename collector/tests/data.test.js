@@ -13,10 +13,11 @@ const {
 const { buildBackfill } = require("../backfill");
 const { makePayload } = require("./helpers");
 
-test("buildBackfill creates every configured series", () => {
+test("buildBackfill creates every configured history series", () => {
   const data = buildBackfill(makePayload(), "2026-12-31T12:00:00.000Z");
   assert.equal(data.series.length, 3);
   assert.equal(data.series[0].points.length, 3);
+  assert.ok(data.series.every((series) => series.category === "chips"));
   assert.equal(validateData(data), true);
 });
 
@@ -62,4 +63,10 @@ test("createData rejects a missing series", () => {
     () => createData(new Map(), "2026-12-31T12:00:00.000Z"),
     /no price points/
   );
+});
+
+test("validateData rejects unknown categories", () => {
+  const data = buildBackfill(makePayload(), "2026-12-31T12:00:00.000Z");
+  data.series[0].category = "unknown";
+  assert.throws(() => validateData(data), /invalid category/);
 });

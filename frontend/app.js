@@ -3,7 +3,11 @@
   const metrics = window.DramMetrics;
   const svgNamespace = "http://www.w3.org/2000/svg";
   const chartSize = { width: 960, height: 360, top: 24, right: 26, bottom: 46, left: 76 };
-  const state = { range: 30, selectedId: null };
+  const categories = [
+    { id: "chips", label: "Chips" },
+    { id: "modules", label: "Modules" }
+  ];
+  const state = { range: 30, selectedId: null, category: "chips" };
 
   const elements = {
     chartDescription: document.getElementById("chart-description"),
@@ -17,6 +21,8 @@
     coverage: document.getElementById("data-coverage"),
     historyBody: document.getElementById("history-body"),
     lastUpdated: document.getElementById("last-updated"),
+    marketPanel: document.getElementById("market-panel"),
+    marketTabs: document.getElementById("market-tabs"),
     rangeSelector: document.getElementById("range-selector"),
     seriesCards: document.getElementById("series-cards"),
     svg: document.getElementById("price-chart")
@@ -72,8 +78,46 @@
     return change.percent > 0 ? "trend-rise" : "trend-fall";
   }
 
+  function visibleSeries() {
+    return metrics.filterByCategory(data.series, state.category);
+  }
+
   function selectedSeries() {
-    return data.series.find((series) => series.id === state.selectedId) || data.series[0];
+    const series = visibleSeries();
+    return series.find((candidate) => candidate.id === state.selectedId) || series[0];
+  }
+
+  function selectCategory(category) {
+    if (category === state.category) {
+      return;
+    }
+    state.category = category;
+    state.selectedId = visibleSeries()[0].id;
+    renderAll();
+  }
+
+  function renderTabs() {
+    elements.marketTabs.replaceChildren();
+    const available = new Set(data.series.map((series) => metrics.getCategory(series)));
+    for (const category of categories) {
+      if (!available.has(category.id)) {
+        continue;
+      }
+      const button = makeElement("button", "market-tab", category.label);
+      button.type = "button";
+      button.id = `market-tab-${category.id}`;
+      button.dataset.category = category.id;
+      button.tabIndex = category.id === state.category ? 0 : -1;
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-selected", String(category.id === state.category));
+      button.setAttribute("aria-controls", "market-panel");
+      elements.marketTabs.append(button);
+    }
+    elements.marketTabs.hidden = elements.marketTabs.children.length < 2;
+    elements.marketPanel.setAttribute(
+      "aria-labelledby",
+      elements.marketTabs.hidden ? "overview-title" : `market-tab-${state.category}`
+    );
   }
 
   function makeMiniChange(label, change) {
@@ -87,7 +131,7 @@
 
   function renderCards() {
     elements.seriesCards.replaceChildren();
-    data.series.forEach((series, index) => {
+    visibleSeries().forEach((series, index) => {
       const current = metrics.getMetrics(series.points);
       const button = makeElement("button", "series-card");
       button.type = "button";
@@ -129,7 +173,7 @@
 
   function renderHistory(series) {
     elements.historyBody.replaceChildren();
-    const firstIndex = Math.max(1, series.points.length - 7);
+    const firstIndex = Math.max(0, series.points.length - 7);
     for (let index = series.points.length - 1; index >= firstIndex; index -= 1) {
       const point = series.points[index];
       const change = metrics.getChange(series.points.slice(0, index + 1), 1);
@@ -370,6 +414,7 @@
   }
 
   function renderAll() {
+    renderTabs();
     renderCards();
     renderDetail();
   }
@@ -380,12 +425,37 @@
     return;
   }
 
-  state.selectedId = data.series[0].id;
+  if (visibleSeries().length === 0) {
+    state.category = metrics.getCategory(data.series[0]);
+  }
+  state.selectedId = visibleSeries()[0].id;
   elements.lastUpdated.textContent = formatTimestamp(data.updatedAt);
   elements.lastUpdated.setAttribute("datetime", data.updatedAt);
   elements.coverage.textContent = data.series.map((series) => (
     `${series.shortName}: ${series.points.length} sessions`
   )).join(" · ");
+
+  elements.marketTabs.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-category]");
+    if (!button) {
+      return;
+    }
+    selectCategory(button.dataset.category);
+    elements.marketTabs.querySelector(`[data-category="${state.category}"]`).focus();
+  });
+
+  elements.marketTabs.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+      return;
+    }
+    const buttons = Array.from(elements.marketTabs.querySelectorAll("button[data-category]"));
+    const currentIndex = buttons.findIndex((button) => button.dataset.category === state.category);
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    const next = buttons[(currentIndex + direction + buttons.length) % buttons.length];
+    event.preventDefault();
+    selectCategory(next.dataset.category);
+    elements.marketTabs.querySelector(`[data-category="${state.category}"]`).focus();
+  });
 
   elements.seriesCards.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-series-id]");

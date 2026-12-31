@@ -12,6 +12,7 @@ const SOURCES = {
 const SERIES = [
   {
     id: "ddr5_16gb",
+    category: "chips",
     name: "DDR5 16Gb",
     shortName: "DDR5",
     description: "DDR5 16Gb (2Gx8) 4800/5600",
@@ -22,6 +23,7 @@ const SERIES = [
   },
   {
     id: "ddr4_market",
+    category: "chips",
     name: "DDR4 8Gb (1Gx8) 3200",
     shortName: "DDR4",
     description: "DDR4 8Gb (1Gx8) 3200",
@@ -32,6 +34,7 @@ const SERIES = [
   },
   {
     id: "gddr6_8gb",
+    category: "chips",
     name: "GDDR6 8Gb",
     shortName: "GDDR6",
     description: "GDDR6 8Gb graphics memory",
@@ -39,6 +42,36 @@ const SERIES = [
     color: "#f3b75f",
     history: { source: "ddrwatcher", series: "gddr6_spot" },
     current: { source: "dramexchange", item: "GDDR6 8Gb" }
+  },
+  {
+    id: "ddr5_udimm_16gb",
+    category: "modules",
+    name: "DDR5 UDIMM 16GB",
+    shortName: "DDR5 UDIMM",
+    description: "DDR5 UDIMM 16GB 4800/5600",
+    unit: "USD / module",
+    color: "#72dfc0",
+    current: { source: "dramexchange", item: "DDR5 UDIMM 16GB 4800/5600" }
+  },
+  {
+    id: "ddr5_rdimm_32gb",
+    category: "modules",
+    name: "DDR5 RDIMM 32GB",
+    shortName: "DDR5 RDIMM",
+    description: "DDR5 RDIMM 32GB 4800/5600",
+    unit: "USD / module",
+    color: "#f3b75f",
+    current: { source: "dramexchange", item: "DDR5 RDIMM 32GB 4800/5600" }
+  },
+  {
+    id: "ddr4_udimm_16gb",
+    category: "modules",
+    name: "DDR4 UDIMM 16GB",
+    shortName: "DDR4 UDIMM",
+    description: "DDR4 UDIMM 16GB 3200",
+    unit: "USD / module",
+    color: "#9baef8",
+    current: { source: "dramexchange", item: "DDR4 UDIMM 16GB 3200" }
   }
 ];
 

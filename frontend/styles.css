@@ -141,6 +141,38 @@ a:focus-visible {
   color: var(--muted);
 }
 
+.market-tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+}
+
+.market-tab {
+  min-width: 96px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.market-tab:hover {
+  color: var(--text);
+}
+
+.market-tab[aria-selected="true"] {
+  background: var(--panel-raised);
+  color: var(--accent);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+}
+
 .overview-section,
 .history-section {
   margin-bottom: 64px;
@@ -606,6 +638,18 @@ td:first-child {
   .data-meta {
     justify-content: flex-start;
     padding: 16px 0 20px;
+  }
+
+  .market-tabs {
+    display: flex;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .market-tab {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 12px;
   }
 
   .section-heading,

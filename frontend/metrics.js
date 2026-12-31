@@ -69,6 +69,17 @@
     };
   }
 
+  function getCategory(series) {
+    return series && series.category === "modules" ? "modules" : "chips";
+  }
+
+  function filterByCategory(series, category) {
+    if (!Array.isArray(series)) {
+      return [];
+    }
+    return series.filter((candidate) => getCategory(candidate) === category);
+  }
+
   function filterByRange(points, range) {
     const normalized = normalizePoints(points);
     if (range === "all") {
@@ -109,10 +120,12 @@
   }
 
   return {
+    filterByCategory,
     filterByRange,
     formatAbsolute,
     formatPercent,
     formatPrice,
+    getCategory,
     getChange,
     getMetrics,
     normalizePoints,

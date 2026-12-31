@@ -12,27 +12,31 @@ function updateData(existing, observations, updatedAt) {
     throw new Error("No pricing data found. Run npm run backfill first.");
   }
 
-  const existingIds = new Set(existing.series.map((series) => series.id));
+  const existingById = new Map(existing.series.map((series) => [series.id, series]));
+  for (const current of existing.series) {
+    getSeriesConfig(current.id);
+  }
   for (const config of SERIES) {
-    if (!existingIds.has(config.id)) {
+    if (config.history && !existingById.has(config.id)) {
       throw new Error(`Existing pricing data is missing series: ${config.id}`);
     }
   }
 
-  const series = existing.series.map((current) => {
-    const config = getSeriesConfig(current.id);
+  const series = SERIES.map((config) => {
+    const current = existingById.get(config.id);
     const observation = observations.get(config.id);
     if (!observation) {
       throw new Error(`No current observation was collected for ${config.id}`);
     }
     return {
       id: config.id,
+      category: config.category,
       name: config.name,
       shortName: config.shortName,
       description: config.description,
       unit: config.unit,
       color: config.color,
-      points: mergePoints(current.points, [observation])
+      points: mergePoints(current ? current.points : [], [observation])
     };
   });
 

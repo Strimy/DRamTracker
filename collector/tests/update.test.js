@@ -12,7 +12,7 @@ async function makeObservations() {
   });
 }
 
-test("updateData merges current prices and advances updatedAt", async () => {
+test("updateData merges chip prices and adds current-only module series", async () => {
   const existing = makeExistingData();
   const observations = await makeObservations();
   const result = updateData(existing, observations, "2026-12-31T12:00:00.000Z");
@@ -23,6 +23,11 @@ test("updateData merges current prices and advances updatedAt", async () => {
   assert.equal(result.data.series[1].points[2].value, 37.4);
   assert.equal(result.data.series[1].points[2].source, "dramexchange");
   assert.equal(result.data.series[2].points[0].date, "2026-12-21");
+  const modules = result.data.series.filter((series) => series.category === "modules");
+  assert.equal(modules.length, 3);
+  assert.ok(modules.every((series) => series.points.length === 1));
+  assert.equal(modules[0].points[0].value, 243.267);
+  assert.equal(modules[0].points[0].source, "dramexchange");
 });
 
 test("updateData replaces a same-day backfill with the direct source", async () => {

@@ -1,9 +1,11 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
+  filterByCategory,
   filterByRange,
   formatAbsolute,
   formatPercent,
+  getCategory,
   getChange,
   getMetrics,
   shiftDate
@@ -49,6 +51,18 @@ test("changes are null when history is insufficient", () => {
   assert.equal(getChange([points[0]], 1), null);
   assert.equal(getChange(points.slice(0, 2), 30), null);
   assert.equal(getMetrics([]).latest, null);
+});
+
+test("category helpers separate modules and treat legacy series as chips", () => {
+  const series = [
+    { id: "legacy" },
+    { id: "chip", category: "chips" },
+    { id: "module", category: "modules" }
+  ];
+  assert.equal(getCategory(series[0]), "chips");
+  assert.deepEqual(filterByCategory(series, "chips").map((item) => item.id), ["legacy", "chip"]);
+  assert.deepEqual(filterByCategory(series, "modules").map((item) => item.id), ["module"]);
+  assert.deepEqual(filterByCategory(null, "chips"), []);
 });
 
 test("filterByRange applies a calendar-day cutoff", () => {
