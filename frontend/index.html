@@ -6,7 +6,7 @@
   <meta name="description" content="Daily DRAM spot prices, recent market movement, and interactive price history.">
   <meta name="theme-color" content="#0b1016">
   <title>DRamTracker — Daily DRAM pricing</title>
-  <link rel="stylesheet" href="./styles.css?v=7293badd33426c23">
+  <link rel="stylesheet" href="./styles.css?v=5ec00b10cd86f47a">
 </head>
 <body>
   <div class="page-shell">
@@ -22,37 +22,25 @@
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">DRAM market observatory</p>
-          <h1 id="page-title">Memory pricing,<br><span>in focus.</span></h1>
-        </div>
-        <div class="hero-copy">
-          <p>Follow chip-level spot prices without the noise. Compare the latest session with the previous day, last week, and last month.</p>
-          <p class="updated-line">Last data update <time id="last-updated">Loading…</time></p>
-        </div>
-      </section>
+      <h1 class="sr-only">DRamTracker daily DRAM prices</h1>
+      <div class="data-meta">
+        <p class="updated-line">Last data update <time id="last-updated">Loading…</time></p>
+      </div>
 
       <section class="overview-section" aria-labelledby="overview-title">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">01 / Overview</p>
-            <h2 id="overview-title">Market snapshot</h2>
-          </div>
-          <p>Select a series to inspect its history.</p>
-        </div>
+        <h2 id="overview-title" class="sr-only">Market snapshot</h2>
         <div id="series-cards" class="series-grid"></div>
       </section>
 
       <section class="chart-panel" aria-labelledby="chart-title">
         <div class="panel-header">
-          <div>
-            <p id="chart-description" class="section-kicker">Price history</p>
+          <div class="chart-market">
+            <p id="chart-description" class="chart-subtitle" hidden>Price history</p>
             <h2 id="chart-title">Loading…</h2>
           </div>
           <div class="chart-current">
             <strong id="chart-price">—</strong>
-            <span id="chart-unit"></span>
+            <span id="chart-unit" class="chart-subtitle" hidden></span>
           </div>
         </div>
         <div class="chart-toolbar">
@@ -73,22 +61,14 @@
 
       <section class="movement-section" aria-labelledby="movement-title">
         <div class="section-heading">
-          <div>
-            <p class="section-kicker">02 / Momentum</p>
-            <h2 id="movement-title">Price movement</h2>
-          </div>
-          <p>Compared with the latest available baseline.</p>
+          <h2 id="movement-title">Price movement</h2>
         </div>
         <div id="movement-grid" class="movement-grid"></div>
       </section>
 
       <section class="history-section" aria-labelledby="history-title">
         <div class="section-heading">
-          <div>
-            <p class="section-kicker">03 / Sessions</p>
-            <h2 id="history-title">Recent prices</h2>
-          </div>
-          <p>Latest seven recorded sessions.</p>
+          <h2 id="history-title">Recent prices</h2>
         </div>
         <div class="table-wrap">
           <table>
@@ -102,7 +82,6 @@
       </section>
 
       <aside class="method-note" aria-labelledby="method-title">
-        <p class="section-kicker">About the data</p>
         <h2 id="method-title">Spot chips, not retail kits.</h2>
         <p>Prices are USD session averages. DDR5 and GDDR6 current observations come directly from <a href="https://www.dramexchange.com/" target="_blank" rel="noopener noreferrer">DRAMeXchange</a>. Historical observations are backfilled from <a href="https://ddrwatcher.com/" target="_blank" rel="noopener noreferrer">DDRWatcher</a>.</p>
         <p>DDR4 is kept as DDRWatcher’s separate market series because it does not match one DRAMeXchange product. A source’s published timestamp can lag the collection date; each series shows the date and source of its latest actual observation.</p>

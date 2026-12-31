@@ -43,3 +43,14 @@ test("market selector keeps three compact cards in one mobile row", () => {
   assert.doesNotMatch(tabletStyles, /\.series-grid,\s*\.movement-grid\s*\{[^}]*grid-template-columns:\s*1fr/);
   assert.match(mobileStyles, /\.mini-changes\s*\{\s*display:\s*none;/);
 });
+
+test("chart header keeps market and price on one line without visible subtitles", () => {
+  const mobileStyles = css.split("@media (max-width: 600px)")[1];
+  assert.doesNotMatch(html, /<section class="hero"/);
+  assert.doesNotMatch(html, /class="section-kicker"/);
+  assert.match(html, /id="chart-description" class="chart-subtitle" hidden/);
+  assert.match(html, /id="chart-unit" class="chart-subtitle" hidden/);
+  assert.match(css, /\.panel-header\s*\{[^}]*flex-wrap:\s*nowrap;[^}]*align-items:\s*center;/);
+  assert.doesNotMatch(mobileStyles, /\.panel-header[^{]*\{[^}]*flex-direction:\s*column/);
+  assert.match(mobileStyles, /\.chart-current\s*\{[^}]*justify-items:\s*end;/);
+});
