@@ -39,12 +39,10 @@ test("mobile chart shows the full range without horizontal clipping", () => {
 });
 
 test("market selector keeps three cards and all variations in one mobile row", () => {
-  const tabletStyles = css.split("@media (max-width: 850px)")[1].split("@media (max-width: 600px)")[0];
   const mobileStyles = css.split("@media (max-width: 600px)")[1];
   const mobileGrid = mobileStyles.match(/\.series-grid\s*\{([^}]*)\}/);
   assert.ok(mobileGrid);
   assert.match(mobileGrid[1], /grid-template-columns:\s*repeat\(3,/);
-  assert.doesNotMatch(tabletStyles, /\.series-grid,\s*\.movement-grid\s*\{[^}]*grid-template-columns:\s*1fr/);
   assert.match(mobileStyles, /\.mini-changes\s*\{[^}]*display:\s*grid;/);
   assert.match(mobileStyles, /\.mini-change\s*\{[^}]*display:\s*flex;/);
   assert.match(app, /makeMiniChange\("24h", current\.day\)/);
@@ -67,4 +65,11 @@ test("mixed-source notices wrap instead of being clipped", () => {
   assert.match(app, /series\.notice/);
   assert.match(css, /\.chart-toolbar-notice\s*\{[^}]*flex-direction:\s*column;/);
   assert.match(css, /\.source-link-notice\s*\{[^}]*white-space:\s*normal;/);
+});
+
+test("duplicate movement and method sections stay removed", () => {
+  assert.doesNotMatch(html, /id="movement-grid"/);
+  assert.doesNotMatch(html, /<aside class="method-note"/);
+  assert.doesNotMatch(app, /renderMovement|movementGrid|makeMovementCard/);
+  assert.doesNotMatch(css, /\.movement-grid|\.movement-card|\.method-note/);
 });

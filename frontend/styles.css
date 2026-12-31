@@ -142,7 +142,6 @@ a:focus-visible {
 }
 
 .overview-section,
-.movement-section,
 .history-section {
   margin-bottom: 64px;
 }
@@ -156,8 +155,7 @@ a:focus-visible {
 }
 
 .section-heading h2,
-.panel-header h2,
-.method-note h2 {
+.panel-header h2 {
   margin: 0;
   font-size: 1.45rem;
   font-weight: 600;
@@ -502,51 +500,6 @@ a:focus-visible {
   color: var(--muted);
 }
 
-.movement-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.movement-card {
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: rgba(17, 25, 34, 0.65);
-}
-
-.movement-card > span:first-child {
-  display: block;
-  margin-bottom: 18px;
-  color: var(--muted);
-  font-size: 0.72rem;
-}
-
-.movement-card strong {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 1.8rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.movement-absolute {
-  display: block;
-  margin-bottom: 16px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.movement-baseline {
-  display: block;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  color: var(--faint);
-  font-size: 0.66rem;
-}
-
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);
@@ -592,24 +545,6 @@ td:first-child {
   color: var(--muted);
 }
 
-.method-note {
-  margin-bottom: 64px;
-  padding: 30px;
-  border-left: 2px solid var(--accent);
-  background: linear-gradient(90deg, rgba(114, 223, 192, 0.05), transparent);
-}
-
-.method-note h2 {
-  margin-bottom: 14px;
-}
-
-.method-note p {
-  max-width: 850px;
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 0.76rem;
-}
-
 .site-footer {
   display: flex;
   gap: 20px;
@@ -648,10 +583,6 @@ td:first-child {
 }
 
 @media (max-width: 850px) {
-  .movement-grid {
-    grid-template-columns: 1fr;
-  }
-
   .series-grid {
     gap: 10px;
   }
@@ -808,10 +739,6 @@ td:first-child {
 
   .chart-wrap {
     min-height: 220px;
-  }
-
-  .method-note {
-    padding: 22px;
   }
 
   th,

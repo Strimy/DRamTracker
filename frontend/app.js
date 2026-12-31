@@ -17,7 +17,6 @@
     coverage: document.getElementById("data-coverage"),
     historyBody: document.getElementById("history-body"),
     lastUpdated: document.getElementById("last-updated"),
-    movementGrid: document.getElementById("movement-grid"),
     rangeSelector: document.getElementById("range-selector"),
     seriesCards: document.getElementById("series-cards"),
     svg: document.getElementById("price-chart")
@@ -126,29 +125,6 @@
       );
       elements.seriesCards.append(button);
     });
-  }
-
-  function makeMovementCard(label, change) {
-    const card = makeElement("article", "movement-card");
-    card.append(
-      makeElement("span", "", label),
-      makeElement("strong", trendClass(change), metrics.formatPercent(change)),
-      makeElement("span", "movement-absolute", metrics.formatAbsolute(change))
-    );
-
-    const baseline = change
-      ? `${metrics.formatPrice(change.baselineValue)} on ${formatDate(change.baselineDate)}`
-      : "Not enough recorded history";
-    card.append(makeElement("span", "movement-baseline", baseline));
-    return card;
-  }
-
-  function renderMovement(current) {
-    elements.movementGrid.replaceChildren(
-      makeMovementCard("24 hours", current.day),
-      makeMovementCard("Last 7 days", current.week),
-      makeMovementCard("Last 31 days", current.month)
-    );
   }
 
   function renderHistory(series) {
@@ -391,7 +367,6 @@
       button.setAttribute("aria-pressed", String(buttonRange === state.range));
     }
 
-    renderMovement(current);
     renderHistory(series);
     renderChart(series);
   }

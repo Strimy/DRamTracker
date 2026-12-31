@@ -6,7 +6,7 @@
   <meta name="description" content="Daily DRAM spot prices, recent market movement, and interactive price history.">
   <meta name="theme-color" content="#0b1016">
   <title>DRamTracker — Daily DRAM pricing</title>
-  <link rel="stylesheet" href="./styles.css?v=9b8e6248bcb606e7">
+  <link rel="stylesheet" href="./styles.css?v=f9cfadd7e9e88627">
 </head>
 <body>
   <div class="page-shell">
@@ -59,13 +59,6 @@
         </div>
       </section>
 
-      <section class="movement-section" aria-labelledby="movement-title">
-        <div class="section-heading">
-          <h2 id="movement-title">Price movement</h2>
-        </div>
-        <div id="movement-grid" class="movement-grid"></div>
-      </section>
-
       <section class="history-section" aria-labelledby="history-title">
         <div class="section-heading">
           <h2 id="history-title">Recent prices</h2>
@@ -81,11 +74,6 @@
         </div>
       </section>
 
-      <aside class="method-note" aria-labelledby="method-title">
-        <h2 id="method-title">Spot chips, not retail kits.</h2>
-        <p>Prices are USD session averages. DDR5 and GDDR6 current observations come directly from <a href="https://www.dramexchange.com/" target="_blank" rel="noopener noreferrer">DRAMeXchange</a>. Historical observations are backfilled from <a href="https://ddrwatcher.com/" target="_blank" rel="noopener noreferrer">DDRWatcher</a>.</p>
-        <p>DDR4 current prices use DRAMeXchange’s exact DDR4 8Gb (1Gx8) 3200 row, while older points remain DDRWatcher’s separate market series. The chart labels this mixed history; changes across the source boundary compare different series. A source’s published timestamp can lag the collection date; each series shows the date and source of its latest actual observation.</p>
-      </aside>
     </main>
 
     <footer class="site-footer">
@@ -101,6 +89,6 @@
 
   <script src="./data/prices.js"></script>
   <script src="./metrics.js?v=e5142217002ff400"></script>
-  <script src="./app.js?v=6788ce280f1552af"></script>
+  <script src="./app.js?v=90d43bfd3e7264a6"></script>
 </body>
 </html>
