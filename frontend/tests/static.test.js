@@ -1,0 +1,25 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const frontendDirectory = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(frontendDirectory, "index.html"), "utf8");
+const app = fs.readFileSync(path.join(frontendDirectory, "app.js"), "utf8");
+
+test("every JavaScript element reference exists in the HTML", () => {
+  const ids = [...app.matchAll(/getElementById\("([^"]+)"\)/g)].map((match) => match[1]);
+  assert.ok(ids.length > 10);
+  for (const id of new Set(ids)) {
+    assert.match(html, new RegExp(`id="${id}"`), `Missing #${id}`);
+  }
+});
+
+test("the page loads only local classic scripts in dependency order", () => {
+  const sources = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((match) => match[1]);
+  assert.deepEqual(sources, ["./data/prices.js", "./metrics.js", "./app.js"]);
+  for (const source of sources) {
+    assert.ok(fs.existsSync(path.join(frontendDirectory, source)), source);
+  }
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css">/);
+});

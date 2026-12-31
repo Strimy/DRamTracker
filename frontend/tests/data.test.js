@@ -1,0 +1,39 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const { getMetrics } = require("../metrics.js");
+
+const dataPath = path.join(__dirname, "..", "data", "prices.js");
+const sandbox = { window: {} };
+vm.runInNewContext(fs.readFileSync(dataPath, "utf8"), sandbox);
+const data = sandbox.window.DRAM_PRICES;
+
+test("generated data contains all series with usable recent history", () => {
+  assert.equal(data.version, 1);
+  assert.equal(data.currency, "USD");
+  assert.deepEqual(Array.from(data.series, (series) => series.id), [
+    "ddr5_16gb",
+    "ddr4_market",
+    "gddr6_8gb"
+  ]);
+
+  for (const series of data.series) {
+    assert.ok(series.points.length >= 30, `${series.id} has enough backfill`);
+    const metrics = getMetrics(series.points);
+    assert.ok(metrics.day, `${series.id} has a previous-session change`);
+    assert.ok(metrics.week, `${series.id} has a 7-day change`);
+    assert.ok(metrics.month, `${series.id} has a 30-day change`);
+  }
+});
+
+test("generated data preserves source attribution", () => {
+  for (const series of data.series) {
+    for (const point of series.points) {
+      assert.ok(data.sources[point.source], `${series.id} has a known source`);
+    }
+  }
+  assert.ok(data.series[0].points.some((point) => point.source === "dramexchange"));
+  assert.ok(data.series[2].points.some((point) => point.source === "dramexchange"));
+});
