@@ -24,7 +24,7 @@
     return date.toISOString().slice(0, 10);
   }
 
-  function getChange(points, days) {
+  function getChange(points, days, useFirstAvailable = false) {
     const normalized = normalizePoints(points);
     if (!Number.isFinite(days) || days <= 0 || normalized.length < 2) {
       return null;
@@ -42,6 +42,10 @@
           break;
         }
       }
+    }
+
+    if (!baseline && useFirstAvailable) {
+      baseline = normalized[0];
     }
 
     if (!baseline || baseline.date === latest.date || baseline.value === 0) {
@@ -66,7 +70,7 @@
       day: getChange(normalized, 1),
       week: getChange(normalized, 7),
       month: getChange(normalized, 31),
-      year: getChange(normalized, 365)
+      year: getChange(normalized, 365, true)
     };
   }
 
