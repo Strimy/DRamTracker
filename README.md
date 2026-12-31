@@ -9,7 +9,7 @@ Track daily DRAM spot prices, compare recent market movement, and visualize pric
 | `frontend/` | Static HTML, CSS, and JavaScript dashboard. No framework, backend, package install, or build step. |
 | `collector/` | Backfill and current-price collector. Validates observations and atomically regenerates the frontend data file. |
 | `frontend/data/prices.js` | Generated pricing dataset loaded directly with a classic `<script>` tag. Do not edit it manually. |
-| `.github/workflows/` | CI and the scheduled pricing-data pull request automation. |
+| `.github/workflows/` | CI, scheduled pricing-data pull request automation, and Pages deployment. |
 
 ## Run the frontend
 
@@ -29,7 +29,17 @@ The dashboard includes:
 - A recent-session table and per-observation source attribution.
 - Empty variations and chart states when a new module series does not have enough history yet.
 
-Deploy the contents of `frontend/` to any static host. If deployment follows `main`, merge the automated pricing pull request to publish new data.
+## GitHub Pages
+
+`.github/workflows/pages.yml` publishes the contents of `frontend/` as the site root on every push to `vibe/daily-pricing-data` and through manual workflow dispatch. The dashboard is then available at [https://strimy.github.io/DRamTracker/](https://strimy.github.io/DRamTracker/) without the `/frontend/` path prefix. There is no build step.
+
+To activate this deployment:
+
+1. Merge the workflow into `main` and sync `main` into `vibe/daily-pricing-data`.
+2. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions** instead of **Deploy from a branch**.
+3. If no deployment starts automatically, open **Actions → Deploy frontend to Pages → Run workflow**.
+
+The workflow uses `contents: read`, `pages: write`, and `id-token: write`. It does not run for pull requests. The previous `/frontend/` URL is replaced by the root URL.
 
 ## Collect prices
 
@@ -75,7 +85,9 @@ Historical chip data: [DDRWatcher](https://ddrwatcher.com/). Current exact-produ
 2. Pushes without force and opens a pull request against `main`, or updates the existing open pull request by pushing to its branch.
 3. Leaves `main` untouched until a maintainer merges the data pull request.
 
-The workflow needs the default `GITHUB_TOKEN` with `contents: write` and `pull-requests: write`. It does not use stored credentials or push directly to `main`.
+Every push to `vibe/daily-pricing-data` also triggers the Pages workflow, publishing the latest frontend and pricing data at the site root.
+
+The update-prices workflow needs the default `GITHUB_TOKEN` with `contents: write` and `pull-requests: write`. It does not use stored credentials or push directly to `main`.
 
 ## Movement calculations
 
@@ -102,4 +114,4 @@ npm test
 npm run check
 ```
 
-The tests cover HTML parsing, GMT+8 conversion, DDRWatcher mapping, exact module rows, category validation and filtering, current-only series insertion, data validation, atomic JavaScript round-trips, same-day merging, no-op updates, frontend movement calculations, chart ranges, tab markup, and the generated dataset. Network access is only used by the explicit backfill/update commands, not by the test suite.
+The tests cover HTML parsing, GMT+8 conversion, DDRWatcher mapping, exact module rows, category validation and filtering, current-only series insertion, data validation, atomic JavaScript round-trips, same-day merging, no-op updates, frontend movement calculations, chart ranges, tab markup, Pages workflow configuration, and the generated dataset. Network access is only used by the explicit backfill/update commands, not by the test suite.
