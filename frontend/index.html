@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daily DRAM spot prices, recent market movement, and interactive price history.">
+  <meta name="theme-color" content="#0b1016">
+  <title>DRamTracker — Daily DRAM pricing</title>
+  <link rel="stylesheet" href="./styles.css?v=ff4c207e7f18df9e">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="DRamTracker home">
+        <span class="brand-mark">D/</span>
+        <span>DRamTracker</span>
+      </a>
+      <div class="header-meta">
+        <span class="live-label"><span class="status-dot"></span>Daily spot pricing</span>
+        <a href="https://github.com/Strimy/DRamTracker">Repository</a>
+      </div>
+    </header>
+
+    <main>
+      <h1 class="sr-only">DRamTracker daily DRAM prices</h1>
+      <div class="data-meta">
+        <p class="updated-line">Last data update <time id="last-updated">Loading…</time></p>
+      </div>
+
+      <section class="overview-section" aria-labelledby="overview-title">
+        <h2 id="overview-title" class="sr-only">Market snapshot</h2>
+        <div id="series-cards" class="series-grid"></div>
+      </section>
+
+      <section class="chart-panel" aria-labelledby="chart-title">
+        <div class="panel-header">
+          <div class="chart-market">
+            <p id="chart-description" class="chart-subtitle" hidden>Price history</p>
+            <h2 id="chart-title">Loading…</h2>
+          </div>
+          <div class="chart-current">
+            <strong id="chart-price">—</strong>
+            <span id="chart-unit" class="chart-subtitle" hidden></span>
+          </div>
+        </div>
+        <div class="chart-toolbar">
+          <a id="chart-source" class="source-link" href="https://www.dramexchange.com/" target="_blank" rel="noopener noreferrer"></a>
+          <div id="range-selector" class="range-selector" aria-label="Chart range">
+            <button type="button" data-range="7" aria-pressed="false">7D</button>
+            <button type="button" data-range="30" aria-pressed="true">30D</button>
+            <button type="button" data-range="90" aria-pressed="false">90D</button>
+            <button type="button" data-range="all" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <div id="chart-wrap" class="chart-wrap">
+          <svg id="price-chart" viewBox="0 0 960 360" role="img" aria-labelledby="chart-svg-title chart-svg-description"></svg>
+          <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+          <p id="chart-empty" class="chart-empty" hidden>Not enough history for this range.</p>
+        </div>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="section-heading">
+          <h2 id="history-title">Recent prices</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Recent prices for the selected series</caption>
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Session average</th><th scope="col">Session change</th></tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <span>DRamTracker · Static data, clear signals.</span>
+      <span id="data-coverage"></span>
+    </footer>
+  </div>
+
+  <div id="error-message" class="error-message" role="alert" hidden>
+    Pricing data could not be loaded. Run <code>npm run backfill</code> and <code>npm run update</code>, then reload this page.
+  </div>
+  <noscript><div class="error-message">JavaScript is required to render the pricing dashboard.</div></noscript>
+
+  <script src="./data/prices.js"></script>
+  <script src="./metrics.js?v=e5142217002ff400"></script>
+  <script src="./app.js?v=a88ad9f5ab2f0aa0"></script>
+</body>
+</html>
