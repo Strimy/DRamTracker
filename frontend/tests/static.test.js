@@ -22,7 +22,7 @@ test("the page loads only local classic scripts in dependency order", () => {
   for (const source of sources) {
     assert.ok(fs.existsSync(path.join(frontendDirectory, source)), source);
   }
-  assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css\?v=[a-f0-9]{16}">/);
 });
 
 test("mobile chart shows the full range without horizontal clipping", () => {

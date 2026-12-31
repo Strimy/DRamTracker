@@ -76,6 +76,18 @@ The workflow needs the default `GITHUB_TOKEN` with `contents: write` and `pull-r
 - **7 days / 30 days:** latest observation versus the latest observation on or before the corresponding calendar-day target.
 - **Chart ranges:** calendar-day cutoffs relative to the latest observation; **All** includes the complete stored history.
 
+## Stylesheet cache invalidation
+
+`frontend/index.html` references `styles.css` with a `?v=` query containing the first 16 hexadecimal characters of the file's SHA-256 hash. After every edit to `frontend/styles.css`, run:
+
+```bash
+npm run assets:update
+```
+
+Commit the resulting `frontend/index.html` change with the CSS. `npm test` and `npm run check` fail when the hash is stale, so CI prevents an outdated cache key from being merged.
+
+GitHub Pages currently sends `Cache-Control: max-age=600` for both HTML and CSS. A browser can therefore use the previous HTML for up to 10 minutes after deployment. Once it fetches the updated HTML, the new content-hashed CSS URL bypasses every previously cached stylesheet. A single hard refresh immediately after deployment avoids that HTML-cache delay.
+
 ## Verification
 
 ```bash

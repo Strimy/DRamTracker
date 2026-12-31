@@ -6,10 +6,12 @@
   "scripts": {
     "backfill": "node collector/backfill.js",
     "update": "node collector/update.js",
-    "test": "npm run test:collector && npm run test:frontend",
+    "assets:update": "node collector/assets.js --write",
+    "assets:check": "node collector/assets.js",
+    "test": "npm run assets:check && npm run test:collector && npm run test:frontend",
     "test:collector": "node --test collector/tests/*.test.js",
     "test:frontend": "node --test frontend/tests/*.test.js",
-    "check": "node --check frontend/app.js && node --check frontend/metrics.js && node --check collector/backfill.js && node --check collector/update.js"
+    "check": "npm run assets:check && node --check frontend/app.js && node --check frontend/metrics.js && node --check collector/assets.js && node --check collector/backfill.js && node --check collector/update.js"
   },
   "engines": {
     "node": ">=22"
