@@ -26,15 +26,25 @@ test("getDdrWatcherPoints skips null prices and rejects invalid payloads", () =>
   assert.throws(() => getDdrWatcherPoints(payload, "missing"), /was not found/);
 });
 
-test("collectCurrentObservations uses each configured current source", async () => {
+test("collectCurrentObservations uses the exact configured DRAMeXchange products", async () => {
   const observations = await collectCurrentObservations({
     fetchDramexchangeHtml: async () => makeHtml(),
     fetchDdrWatcherPayload: async () => makePayload()
   });
   assert.equal(observations.get(SERIES[0].id).source, "dramexchange");
   assert.equal(observations.get(SERIES[0].id).value, 47.729);
-  assert.equal(observations.get(SERIES[1].id).source, "ddrwatcher");
-  assert.equal(observations.get(SERIES[1].id).value, 35.25);
+  assert.equal(observations.get(SERIES[1].id).source, "dramexchange");
+  assert.equal(observations.get(SERIES[1].id).value, 37.4);
   assert.equal(observations.get(SERIES[2].id).source, "dramexchange");
   assert.equal(observations.get(SERIES[2].id).date, "2026-12-21");
+});
+
+test("DDR4 configuration labels its exact current product and separate history", () => {
+  const config = SERIES.find((series) => series.id === "ddr4_market");
+  assert.equal(config.name, "DDR4 8Gb (1Gx8) 3200");
+  assert.equal(config.current.source, "dramexchange");
+  assert.equal(config.current.item, "DDR4 8Gb (1Gx8) 3200");
+  assert.equal(config.history.source, "ddrwatcher");
+  assert.equal(config.history.series, "ddr4_chip_spot");
+  assert.match(config.notice, /compare different series/);
 });

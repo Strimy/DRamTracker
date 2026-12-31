@@ -54,3 +54,9 @@ test("chart header keeps market and price on one line without visible subtitles"
   assert.doesNotMatch(mobileStyles, /\.panel-header[^{]*\{[^}]*flex-direction:\s*column/);
   assert.match(mobileStyles, /\.chart-current\s*\{[^}]*justify-items:\s*end;/);
 });
+
+test("mixed-source notices wrap instead of being clipped", () => {
+  assert.match(app, /series\.notice/);
+  assert.match(css, /\.chart-toolbar-notice\s*\{[^}]*flex-direction:\s*column;/);
+  assert.match(css, /\.source-link-notice\s*\{[^}]*white-space:\s*normal;/);
+});

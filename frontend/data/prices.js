@@ -1,7 +1,7 @@
 window.DRAM_PRICES = {
   "version": 1,
   "currency": "USD",
-  "updatedAt": "2026-12-31T10:56:46.693Z",
+  "updatedAt": "2026-12-31T12:18:25.236Z",
   "sources": {
     "dramexchange": {
       "name": "DRAMeXchange",
@@ -20,6 +20,7 @@ window.DRAM_PRICES = {
       "description": "DDR5 16Gb (2Gx8) 4800/5600",
       "unit": "USD / chip",
       "color": "#72dfc0",
+      "notice": "",
       "points": [
         {
           "date": "2026-01-23",
@@ -1151,11 +1152,12 @@ window.DRAM_PRICES = {
     },
     {
       "id": "ddr4_market",
-      "name": "DDR4 market series",
+      "name": "DDR4 8Gb (1Gx8) 3200",
       "shortName": "DDR4",
-      "description": "DDRWatcher chip spot series, not a single DRAMeXchange product",
-      "unit": "USD / series",
+      "description": "Current: exact DRAMeXchange product · Older history: DDRWatcher market series",
+      "unit": "USD / chip",
       "color": "#9baef8",
+      "notice": "Mixed history: current = exact DRAMeXchange DDR4 8Gb (1Gx8) 3200; older points = DDRWatcher market series. Changes across that boundary compare different series.",
       "points": [
         {
           "date": "2026-01-23",
@@ -2279,8 +2281,9 @@ window.DRAM_PRICES = {
         },
         {
           "date": "2026-12-31",
-          "source": "ddrwatcher",
-          "value": 35.25233333333333
+          "observedAt": "2026-12-31T10:10:00.000Z",
+          "source": "dramexchange",
+          "value": 37.4
         }
       ]
     },
@@ -2291,6 +2294,7 @@ window.DRAM_PRICES = {
       "description": "GDDR6 8Gb graphics memory",
       "unit": "USD / chip",
       "color": "#f3b75f",
+      "notice": "",
       "points": [
         {
           "date": "2026-01-23",

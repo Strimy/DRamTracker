@@ -39,6 +39,9 @@ function validateData(data) {
         throw new Error(`Series ${series.id} has an invalid ${field}`);
       }
     }
+    if (series.notice !== undefined && typeof series.notice !== "string") {
+      throw new Error(`Series ${series.id} has an invalid notice`);
+    }
     if (!Array.isArray(series.points) || series.points.length === 0) {
       throw new Error(`Series ${series.id} has no price points`);
     }
@@ -80,6 +83,7 @@ function createData(pointsById, updatedAt) {
       description: config.description,
       unit: config.unit,
       color: config.color,
+      notice: config.notice || "",
       points: pointsById.get(config.id)
     }))
   };

@@ -10,9 +10,9 @@ const { makeHtml } = require("./helpers");
 
 test("parseRows extracts text cells and decodes entities", () => {
   const rows = parseRows(makeHtml());
-  assert.equal(rows.length, 5);
-  assert.equal(rows[3].cells[0], "GDDR5 8Gb");
-  assert.equal(rows[4].cells[0], "GDDR6 8Gb");
+  assert.equal(rows.length, 6);
+  assert.equal(rows[4].cells[0], "GDDR5 8Gb");
+  assert.equal(rows[5].cells[0], "GDDR6 8Gb");
   assert.equal(cleanText("DDR3 &amp; DDR4&nbsp;"), "DDR3 & DDR4");
 });
 
@@ -24,6 +24,13 @@ test("findPriceRow reads the exact item session average", () => {
     source: "dramexchange",
     value: 47.729
   });
+});
+
+test("findPriceRow reads the exact DDR4 8Gb line", () => {
+  const observation = findPriceRow(makeHtml(), "DDR4 8Gb (1Gx8) 3200");
+  assert.equal(observation.value, 37.4);
+  assert.equal(observation.source, "dramexchange");
+  assert.equal(observation.date, "2026-12-31");
 });
 
 test("findPriceRow normalizes whitespace without matching another product", () => {

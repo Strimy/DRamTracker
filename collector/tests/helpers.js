@@ -19,6 +19,7 @@ function makeHtml() {
         <tr><td>Item</td><td>Daily High</td><td>Daily Low</td><td>Session High</td><td>Session Low</td><td>Session Average</td></tr>
         <tr><td><a>DDR5 16Gb (2Gx8) 4800/5600</a></td><td>60.00</td><td>33.50</td><td>60.00</td><td>33.50</td><td>47.729</td></tr>
         <tr><td>DDR5 16Gb (2Gx8) eTT</td><td>31.40</td><td>28.00</td><td>31.40</td><td>28.00</td><td>29.600</td></tr>
+        <tr><td>DDR4 8Gb (1Gx8) 3200</td><td>58.00</td><td>23.40</td><td>58.00</td><td>23.40</td><td>37.400</td></tr>
       </tbody></table>
       <div>Last Update:Dec.21 2026    14:40 (GMT+8)</div>
       <table><tbody>
@@ -42,6 +43,7 @@ function makeExistingData() {
       description: config.description,
       unit: config.unit,
       color: config.color,
+      notice: config.notice || "",
       points: [
         { date: "2026-12-29", source: "ddrwatcher", value: 40 },
         { date: "2026-12-30", source: "ddrwatcher", value: 41 }

@@ -380,7 +380,10 @@
     elements.chartPrice.textContent = metrics.formatPrice(latest.value);
     elements.chartPrice.style.color = series.color;
     elements.chartUnit.textContent = `${series.unit} · ${formatDate(latest.date)}`;
-    elements.chartSource.textContent = `Latest observation: ${source.name} · ${formatDate(latest.date)}`;
+    const sourceText = `Latest observation: ${source.name} · ${formatDate(latest.date)}`;
+    elements.chartSource.textContent = series.notice ? `${sourceText} · ${series.notice}` : sourceText;
+    elements.chartSource.classList.toggle("source-link-notice", Boolean(series.notice));
+    elements.chartSource.parentElement.classList.toggle("chart-toolbar-notice", Boolean(series.notice));
     elements.chartSource.href = source.url;
 
     for (const button of elements.rangeSelector.querySelectorAll("button[data-range]")) {
