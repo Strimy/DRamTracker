@@ -48,6 +48,7 @@ test("market selector keeps three cards and all variations in one mobile row", (
   assert.match(app, /makeMiniChange\("24h", current\.day\)/);
   assert.match(app, /makeMiniChange\("7d", current\.week\)/);
   assert.match(app, /makeMiniChange\("31d", current\.month\)/);
+  assert.match(app, /makeMiniChange\("1y", current\.year\)/);
 });
 
 test("chart header keeps market and price on one line without visible subtitles", () => {

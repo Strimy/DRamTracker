@@ -47,9 +47,25 @@ test("getMetrics uses an actual 31-day baseline for the month indicator", () => 
   assert.equal(getChange(monthlyPoints, 30).baselineDate, "2026-01-02");
 });
 
+test("1-year change uses the latest observation on or before the 365-day target", () => {
+  const yearlyPoints = [
+    { date: "2025-01-01", value: 100 },
+    { date: "2025-12-30", value: 105 },
+    { date: "2025-12-31", value: 110 },
+    { date: "2026-12-31", value: 150 }
+  ];
+  const current = getMetrics(yearlyPoints);
+  assert.equal(current.year.baselineDate, "2025-12-31");
+  assert.equal(current.year.latestDate, "2026-12-31");
+  assert.equal(current.year.absolute, 40);
+  assert.ok(Math.abs(current.year.percent - 36.363636) < 0.0001);
+});
+
 test("changes are null when history is insufficient", () => {
   assert.equal(getChange([points[0]], 1), null);
   assert.equal(getChange(points.slice(0, 2), 30), null);
+  assert.equal(getChange(points, 365), null);
+  assert.equal(getMetrics(points).year, null);
   assert.equal(getMetrics([]).latest, null);
 });
 
