@@ -61,12 +61,22 @@ test("1-year change uses the latest observation on or before the 365-day target"
   assert.ok(Math.abs(current.year.percent - 36.363636) < 0.0001);
 });
 
+test("1-year change falls back to the first available observation", () => {
+  const current = getMetrics(points);
+  assert.equal(getChange(points, 365), null);
+  assert.equal(getChange(points, 365, true).baselineDate, "2026-01-01");
+  assert.equal(current.year.baselineDate, "2026-01-01");
+  assert.equal(current.year.latestDate, "2026-02-01");
+  assert.equal(current.year.percent, 20);
+});
+
 test("changes are null when history is insufficient", () => {
   assert.equal(getChange([points[0]], 1), null);
   assert.equal(getChange(points.slice(0, 2), 30), null);
   assert.equal(getChange(points, 365), null);
-  assert.equal(getMetrics(points).year, null);
+  assert.equal(getMetrics([points[0]]).year, null);
   assert.equal(getMetrics([]).latest, null);
+  assert.equal(getMetrics([]).year, null);
 });
 
 test("category helpers separate modules and treat legacy series as chips", () => {

@@ -94,7 +94,7 @@ To move the latest data back into the code branch, a maintainer can manually mer
 
 - **24 hours:** latest observation versus the latest observation on or before the 24-hour target; weekends and market holidays use the most recent prior session.
 - **7 days / 31 days:** latest observation versus the latest observation on or before the corresponding calendar-day target.
-- **1 year:** latest observation versus the latest observation on or before the 365-day target. The indicator shows `—` when that baseline does not exist.
+- **1 year:** latest observation versus the latest observation on or before the 365-day target. If the stored history is shorter, the first available observation is used instead. The indicator shows `—` only when no distinct baseline observation exists.
 - **Chart ranges:** calendar-day cutoffs relative to the latest observation; **All** includes the complete stored history.
 
 ## Asset cache invalidation

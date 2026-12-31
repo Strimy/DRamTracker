@@ -29,16 +29,17 @@ test("generated data contains every chip series with usable recent history", () 
   }
 });
 
-test("generated 1-year indicators require an actual 365-day baseline", () => {
+test("generated 1-year indicators use the target baseline or first available point", () => {
   for (const series of data.series) {
     const current = getMetrics(series.points);
     const target = shiftDate(current.latest.date, -365);
-    const hasBaseline = series.points.some((point) => point.date <= target);
-    if (hasBaseline) {
-      assert.ok(current.year, `${series.id} has a 1-year change`);
-      assert.ok(current.year.baselineDate <= target);
+    const expectedBaseline = [...series.points].reverse().find((point) => point.date <= target)
+      || series.points[0];
+    if (expectedBaseline.date === current.latest.date) {
+      assert.equal(current.year, null, `${series.id} has no distinct baseline`);
     } else {
-      assert.equal(current.year, null, `${series.id} does not fabricate a 1-year baseline`);
+      assert.ok(current.year, `${series.id} has a 1-year change`);
+      assert.equal(current.year.baselineDate, expectedBaseline.date);
     }
   }
 });
