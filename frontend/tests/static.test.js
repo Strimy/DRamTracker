@@ -33,3 +33,13 @@ test("mobile chart shows the full range without horizontal clipping", () => {
   assert.doesNotMatch(chartWrap[1], /overflow-x/);
   assert.ok(!priceChart || !/min-width/.test(priceChart[1]));
 });
+
+test("market selector keeps three compact cards in one mobile row", () => {
+  const tabletStyles = css.split("@media (max-width: 850px)")[1].split("@media (max-width: 600px)")[0];
+  const mobileStyles = css.split("@media (max-width: 600px)")[1];
+  const mobileGrid = mobileStyles.match(/\.series-grid\s*\{([^}]*)\}/);
+  assert.ok(mobileGrid);
+  assert.match(mobileGrid[1], /grid-template-columns:\s*repeat\(3,/);
+  assert.doesNotMatch(tabletStyles, /\.series-grid,\s*\.movement-grid\s*\{[^}]*grid-template-columns:\s*1fr/);
+  assert.match(mobileStyles, /\.mini-changes\s*\{\s*display:\s*none;/);
+});

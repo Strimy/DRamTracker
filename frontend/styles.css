@@ -688,17 +688,20 @@ td:first-child {
     max-width: 560px;
   }
 
-  .series-grid,
   .movement-grid {
     grid-template-columns: 1fr;
   }
 
+  .series-grid {
+    gap: 10px;
+  }
+
   .series-card {
-    padding: 22px;
+    padding: 16px;
   }
 
   .card-price {
-    font-size: 2.2rem;
+    font-size: 1.5rem;
   }
 }
 
@@ -736,6 +739,50 @@ td:first-child {
 
   .section-heading {
     gap: 8px;
+  }
+
+  .series-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .series-card {
+    padding: 12px 8px;
+    border-radius: 10px;
+  }
+
+  .series-card::before {
+    right: 10px;
+    left: 10px;
+  }
+
+  .card-topline {
+    margin-bottom: 10px;
+  }
+
+  .card-name {
+    font-size: 0.72rem;
+  }
+
+  .card-price-line {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+
+  .card-price {
+    font-size: clamp(1rem, 4.5vw, 1.35rem);
+  }
+
+  .card-price-line > span {
+    font-size: 0.68rem;
+  }
+
+  .card-index,
+  .card-date,
+  .card-unit,
+  .mini-changes {
+    display: none;
   }
 
   .chart-panel {
