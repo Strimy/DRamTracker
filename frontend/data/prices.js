@@ -1,7 +1,7 @@
 window.DRAM_PRICES = {
   "version": 1,
   "currency": "USD",
-  "updatedAt": "2026-12-31T13:20:31.469Z",
+  "updatedAt": "2026-12-31T21:43:39.584Z",
   "sources": {
     "dramexchange": {
       "name": "DRAMeXchange",
@@ -3434,6 +3434,110 @@ window.DRAM_PRICES = {
       "color": "#72dfc0",
       "points": [
         {
+          "date": "2025-11-17",
+          "observedAt": "2025-11-17T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 100.5,
+          "archiveUrl": "https://web.archive.org/web/20251129174927id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-11-29T17:49:27.000Z"
+        },
+        {
+          "date": "2025-12-22",
+          "observedAt": "2025-12-22T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 142.5,
+          "archiveUrl": "https://web.archive.org/web/20251229132215id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-12-29T13:22:15.000Z"
+        },
+        {
+          "date": "2026-01-19",
+          "observedAt": "2026-01-19T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 215,
+          "archiveUrl": "https://web.archive.org/web/20260126215753id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-01-26T21:57:53.000Z"
+        },
+        {
+          "date": "2026-02-09",
+          "observedAt": "2026-02-09T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 245,
+          "archiveUrl": "https://web.archive.org/web/20260224232506id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-02-24T23:25:06.000Z"
+        },
+        {
+          "date": "2026-03-23",
+          "observedAt": "2026-03-23T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 232.5,
+          "archiveUrl": "https://web.archive.org/web/20260330231741id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-03-30T23:17:41.000Z"
+        },
+        {
+          "date": "2026-04-20",
+          "observedAt": "2026-04-20T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 218.5,
+          "archiveUrl": "https://web.archive.org/web/20260430072846id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-04-30T07:28:46.000Z"
+        },
+        {
+          "date": "2026-05-18",
+          "observedAt": "2026-05-18T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 214,
+          "archiveUrl": "https://web.archive.org/web/20260528054016id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-05-28T05:40:16.000Z"
+        },
+        {
+          "date": "2026-06-01",
+          "observedAt": "2026-06-01T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 211,
+          "archiveUrl": "https://web.archive.org/web/20260613000451id_/https://dramexchange.com/",
+          "capturedAt": "2026-06-13T00:04:51.000Z"
+        },
+        {
+          "date": "2026-07-20",
+          "observedAt": "2026-07-20T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 211,
+          "archiveUrl": "https://web.archive.org/web/20260730232044id_/https://dramexchange.com/",
+          "capturedAt": "2026-07-30T23:20:44.000Z"
+        },
+        {
+          "date": "2026-08-17",
+          "observedAt": "2026-08-17T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 227.5,
+          "archiveUrl": "https://web.archive.org/web/20260825025833id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-08-25T02:58:33.000Z"
+        },
+        {
+          "date": "2026-09-28",
+          "observedAt": "2026-09-28T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 239,
+          "archiveUrl": "https://web.archive.org/web/20260930125315id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-09-30T12:53:15.000Z"
+        },
+        {
+          "date": "2026-10-26",
+          "observedAt": "2026-10-26T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 241.667,
+          "archiveUrl": "https://web.archive.org/web/20261031125641id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-10-31T12:56:41.000Z"
+        },
+        {
+          "date": "2026-11-16",
+          "observedAt": "2026-11-16T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 244.333,
+          "archiveUrl": "https://web.archive.org/web/20261127165502id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-11-27T16:55:02.000Z"
+        },
+        {
           "date": "2026-12-21",
           "observedAt": "2026-12-21T06:40:00.000Z",
           "source": "dramexchange",
@@ -3451,6 +3555,110 @@ window.DRAM_PRICES = {
       "color": "#f3b75f",
       "points": [
         {
+          "date": "2025-11-17",
+          "observedAt": "2025-11-17T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 380,
+          "archiveUrl": "https://web.archive.org/web/20251129174927id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-11-29T17:49:27.000Z"
+        },
+        {
+          "date": "2025-12-22",
+          "observedAt": "2025-12-22T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 447.5,
+          "archiveUrl": "https://web.archive.org/web/20251229132215id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-12-29T13:22:15.000Z"
+        },
+        {
+          "date": "2026-01-19",
+          "observedAt": "2026-01-19T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 715,
+          "archiveUrl": "https://web.archive.org/web/20260126215753id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-01-26T21:57:53.000Z"
+        },
+        {
+          "date": "2026-02-09",
+          "observedAt": "2026-02-09T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 885,
+          "archiveUrl": "https://web.archive.org/web/20260224232506id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-02-24T23:25:06.000Z"
+        },
+        {
+          "date": "2026-03-23",
+          "observedAt": "2026-03-23T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 925,
+          "archiveUrl": "https://web.archive.org/web/20260330231741id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-03-30T23:17:41.000Z"
+        },
+        {
+          "date": "2026-04-20",
+          "observedAt": "2026-04-20T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 970,
+          "archiveUrl": "https://web.archive.org/web/20260430072846id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-04-30T07:28:46.000Z"
+        },
+        {
+          "date": "2026-05-18",
+          "observedAt": "2026-05-18T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 1020,
+          "archiveUrl": "https://web.archive.org/web/20260528054016id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-05-28T05:40:16.000Z"
+        },
+        {
+          "date": "2026-06-01",
+          "observedAt": "2026-06-01T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 1075,
+          "archiveUrl": "https://web.archive.org/web/20260613000451id_/https://dramexchange.com/",
+          "capturedAt": "2026-06-13T00:04:51.000Z"
+        },
+        {
+          "date": "2026-07-20",
+          "observedAt": "2026-07-20T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 1555,
+          "archiveUrl": "https://web.archive.org/web/20260730232044id_/https://dramexchange.com/",
+          "capturedAt": "2026-07-30T23:20:44.000Z"
+        },
+        {
+          "date": "2026-08-17",
+          "observedAt": "2026-08-17T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 1600,
+          "archiveUrl": "https://web.archive.org/web/20260825025833id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-08-25T02:58:33.000Z"
+        },
+        {
+          "date": "2026-09-28",
+          "observedAt": "2026-09-28T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 2163.5,
+          "archiveUrl": "https://web.archive.org/web/20260930125315id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-09-30T12:53:15.000Z"
+        },
+        {
+          "date": "2026-10-26",
+          "observedAt": "2026-10-26T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 2165,
+          "archiveUrl": "https://web.archive.org/web/20261031125641id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-10-31T12:56:41.000Z"
+        },
+        {
+          "date": "2026-11-16",
+          "observedAt": "2026-11-16T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 1865,
+          "archiveUrl": "https://web.archive.org/web/20261127165502id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-11-27T16:55:02.000Z"
+        },
+        {
           "date": "2026-12-21",
           "observedAt": "2026-12-21T06:40:00.000Z",
           "source": "dramexchange",
@@ -3467,6 +3675,110 @@ window.DRAM_PRICES = {
       "unit": "USD / module",
       "color": "#9baef8",
       "points": [
+        {
+          "date": "2025-11-17",
+          "observedAt": "2025-11-17T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 50.233,
+          "archiveUrl": "https://web.archive.org/web/20251129174927id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-11-29T17:49:27.000Z"
+        },
+        {
+          "date": "2025-12-22",
+          "observedAt": "2025-12-22T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 79.6,
+          "archiveUrl": "https://web.archive.org/web/20251229132215id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-12-29T13:22:15.000Z"
+        },
+        {
+          "date": "2026-01-19",
+          "observedAt": "2026-01-19T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 99.667,
+          "archiveUrl": "https://web.archive.org/web/20260126215753id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-01-26T21:57:53.000Z"
+        },
+        {
+          "date": "2026-02-09",
+          "observedAt": "2026-02-09T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 121,
+          "archiveUrl": "https://web.archive.org/web/20260224232506id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-02-24T23:25:06.000Z"
+        },
+        {
+          "date": "2026-03-23",
+          "observedAt": "2026-03-23T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 143.333,
+          "archiveUrl": "https://web.archive.org/web/20260330231741id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-03-30T23:17:41.000Z"
+        },
+        {
+          "date": "2026-04-20",
+          "observedAt": "2026-04-20T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 148.868,
+          "archiveUrl": "https://web.archive.org/web/20260430072846id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-04-30T07:28:46.000Z"
+        },
+        {
+          "date": "2026-05-18",
+          "observedAt": "2026-05-18T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 150.435,
+          "archiveUrl": "https://web.archive.org/web/20260528054016id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-05-28T05:40:16.000Z"
+        },
+        {
+          "date": "2026-06-01",
+          "observedAt": "2026-06-01T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 150.087,
+          "archiveUrl": "https://web.archive.org/web/20260613000451id_/https://dramexchange.com/",
+          "capturedAt": "2026-06-13T00:04:51.000Z"
+        },
+        {
+          "date": "2026-07-20",
+          "observedAt": "2026-07-20T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 156,
+          "archiveUrl": "https://web.archive.org/web/20260730232044id_/https://dramexchange.com/",
+          "capturedAt": "2026-07-30T23:20:44.000Z"
+        },
+        {
+          "date": "2026-08-17",
+          "observedAt": "2026-08-17T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 162.2,
+          "archiveUrl": "https://web.archive.org/web/20260825025833id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-08-25T02:58:33.000Z"
+        },
+        {
+          "date": "2026-09-28",
+          "observedAt": "2026-09-28T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 166,
+          "archiveUrl": "https://web.archive.org/web/20260930125315id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-09-30T12:53:15.000Z"
+        },
+        {
+          "date": "2026-10-26",
+          "observedAt": "2026-10-26T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 164.2,
+          "archiveUrl": "https://web.archive.org/web/20261031125641id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-10-31T12:56:41.000Z"
+        },
+        {
+          "date": "2026-11-16",
+          "observedAt": "2026-11-16T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 163.366,
+          "archiveUrl": "https://web.archive.org/web/20261127165502id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-11-27T16:55:02.000Z"
+        },
         {
           "date": "2026-12-21",
           "observedAt": "2026-12-21T06:40:00.000Z",
