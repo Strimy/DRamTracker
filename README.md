@@ -25,7 +25,7 @@ The dashboard includes:
 
 - **Chips** and **Modules** tabs with current prices and 24-hour, 7-day, 31-day, and 1-year movements.
 - Selectable DDR5, DDR4 8Gb, GDDR6, DDR5 UDIMM, DDR5 RDIMM, and DDR4 UDIMM series.
-- An interactive SVG chart with 7-day, 30-day, 90-day, and full-history ranges.
+- An interactive SVG chart with 7-day, 30-day, 90-day, and full-history ranges. The default range is full history, and the Modules tab only offers the full-history view.
 - A recent-session table and per-observation source attribution.
 - Empty variations and chart states when a new module series does not have enough history yet.
 
@@ -60,6 +60,26 @@ npm run update
 - The output is written atomically.
 - A no-op run preserves `updatedAt` and leaves the file unchanged.
 
+### Monthly module backfill from Wayback Machine
+
+The module series normally accumulate daily observations. To add archived 2026 observations, preview the backfill first and then run it without `--dry-run`:
+
+```bash
+npm run backfill:modules -- --year 2026 --dry-run
+npm run backfill:modules -- --year 2026
+```
+
+The year defaults to the current UTC year. The command:
+
+- Queries the Wayback CDX API for the DRAMeXchange homepage and selects the latest capture in each capture month.
+- Skips module rows missing from a capture with a warning; months without captures produce no points. A capture with invalid module rows still aborts before anything is written.
+- Uses DRAMeXchange's actual `Last Update` timestamp, then keeps at most one observation per actual source month and excludes source dates outside the requested year.
+- Preserves every existing daily observation. A direct same-day observation takes precedence over an archived copy.
+- Keeps `source: "dramexchange"` and adds `archiveUrl` and `capturedAt` provenance to each archived point.
+- Sends snapshot requests sequentially with a one-second pause and does not automatically retry HTTP errors. If Wayback returns HTTP 429, rerun later from a network where access is allowed.
+
+The write command atomically updates `frontend/data/prices.js`. Review the resulting diff and publish it through the normal pull-request process. Tests use fixtures and never contact Wayback.
+
 ### Series and sources
 
 | Tab | Series | Historical data | Current data |
@@ -73,7 +93,7 @@ npm run update
 
 DDR4 uses the same backfill/current-source structure as the other chip series: stored DDRWatcher history and an exact DRAMeXchange row for current observations. Variations are calculated client-side from the stored daily prices. DRAMeXchange can publish a product timestamp older than the collection day; the collector preserves that timestamp instead of treating a stale quote as a new observation.
 
-DDRWatcher does not expose daily module series through its public API. Module history therefore starts with the latest available DRAMeXchange observation and accumulates through scheduled updates. Chip history and weekly module averages are never substituted; until enough module observations exist, variations show `—` and the chart shows its empty state.
+DDRWatcher does not expose daily module series through its public API. By default, module history starts with the latest available DRAMeXchange observation and accumulates through scheduled updates. The optional Wayback command can add one archived observation per source month as described above. Chip history and weekly module averages are never substituted; until enough module observations exist, variations show `—` and the chart shows its empty state.
 
 Historical chip data: [DDRWatcher](https://ddrwatcher.com/). Current exact-product chip and module data: [DRAMeXchange](https://www.dramexchange.com/). Prices are USD session averages or source-series values; chip and module histories are kept separate, and module prices are not retail memory-kit quotes.
 
@@ -95,7 +115,7 @@ To move the latest data back into the code branch, a maintainer can manually mer
 - **24 hours:** latest observation versus the latest observation on or before the 24-hour target; weekends and market holidays use the most recent prior session.
 - **7 days / 31 days:** latest observation versus the latest observation on or before the corresponding calendar-day target.
 - **1 year:** latest observation versus the latest observation on or before the 365-day target. If the stored history is shorter, the first available observation is used instead. The indicator shows `—` only when no distinct baseline observation exists.
-- **Chart ranges:** calendar-day cutoffs relative to the latest observation; **All** includes the complete stored history.
+- **Chart ranges:** calendar-day cutoffs relative to the latest observation; **All** includes the complete stored history and is the default. The Modules tab is fixed to **All**.
 
 ## Asset cache invalidation
 
@@ -116,4 +136,4 @@ npm test
 npm run check
 ```
 
-The tests cover HTML parsing, GMT+8 conversion, DDRWatcher mapping, exact module rows, category validation and filtering, current-only series insertion, data validation, atomic JavaScript round-trips, same-day merging, no-op updates, frontend movement calculations, chart ranges, tab markup, pricing and Pages workflow configuration, and the generated dataset. Network access is only used by the explicit backfill/update commands, not by the test suite.
+The tests cover HTML parsing, GMT+8 conversion, DDRWatcher mapping, exact module rows, Wayback CDX parsing, monthly capture selection, non-destructive archive merging, category validation and filtering, current-only series insertion, data validation, atomic JavaScript round-trips, same-day merging, no-op updates, frontend movement calculations, chart ranges, tab markup, pricing and Pages workflow configuration, and the generated dataset. Network access is only used by the explicit backfill/update commands, not by the test suite.

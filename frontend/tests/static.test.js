@@ -87,6 +87,15 @@ test("category tabs filter cards and remain usable on mobile", () => {
   assert.match(mobileStyles, /\.market-tab\s*\{[^}]*flex:\s*1;/);
 });
 
+test("modules only offer the all range and chips default to all", () => {
+  assert.match(app, /range: "all"/);
+  assert.match(app, /state\.category === "modules"/);
+  assert.match(app, /state\.range = "all"/);
+  assert.match(app, /button\.hidden = allOnly && buttonRange !== "all"/);
+  assert.match(html, /data-range="30" aria-pressed="false"/);
+  assert.match(html, /data-range="all" aria-pressed="true"/);
+});
+
 test("single-observation series retain a recent price row", () => {
   assert.match(app, /Math\.max\(0, series\.points\.length - 7\)/);
 });
