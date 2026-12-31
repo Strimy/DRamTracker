@@ -7,7 +7,7 @@
     { id: "chips", label: "Chips" },
     { id: "modules", label: "Modules" }
   ];
-  const state = { range: 30, selectedId: null, category: "chips" };
+  const state = { range: "all", selectedId: null, category: "chips" };
 
   const elements = {
     chartDescription: document.getElementById("chart-description"),
@@ -93,6 +93,9 @@
     }
     state.category = category;
     state.selectedId = visibleSeries()[0].id;
+    if (category === "modules") {
+      state.range = "all";
+    }
     renderAll();
   }
 
@@ -389,6 +392,15 @@
     overlay.addEventListener("mouseleave", hideTooltip);
   }
 
+  function renderRangeSelector() {
+    const allOnly = state.category === "modules";
+    for (const button of elements.rangeSelector.querySelectorAll("button[data-range]")) {
+      const buttonRange = button.dataset.range === "all" ? "all" : Number(button.dataset.range);
+      button.hidden = allOnly && buttonRange !== "all";
+      button.setAttribute("aria-pressed", String(buttonRange === state.range));
+    }
+  }
+
   function renderDetail() {
     const series = selectedSeries();
     const current = metrics.getMetrics(series.points);
@@ -404,10 +416,7 @@
     elements.chartSource.textContent = sourceText;
     elements.chartSource.href = source.url;
 
-    for (const button of elements.rangeSelector.querySelectorAll("button[data-range]")) {
-      const buttonRange = button.dataset.range === "all" ? "all" : Number(button.dataset.range);
-      button.setAttribute("aria-pressed", String(buttonRange === state.range));
-    }
+    renderRangeSelector();
 
     renderHistory(series);
     renderChart(series);
