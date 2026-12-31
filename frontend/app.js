@@ -112,9 +112,9 @@
 
       const changes = makeElement("span", "mini-changes");
       changes.append(
-        makeMiniChange("1D", current.day),
-        makeMiniChange("7D", current.week),
-        makeMiniChange("30D", current.month)
+        makeMiniChange("24h", current.day),
+        makeMiniChange("7d", current.week),
+        makeMiniChange("31d", current.month)
       );
 
       button.append(
@@ -145,9 +145,9 @@
 
   function renderMovement(current) {
     elements.movementGrid.replaceChildren(
-      makeMovementCard("Previous session", current.day),
+      makeMovementCard("24 hours", current.day),
       makeMovementCard("Last 7 days", current.week),
-      makeMovementCard("Last 30 days", current.month)
+      makeMovementCard("Last 31 days", current.month)
     );
   }
 

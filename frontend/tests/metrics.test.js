@@ -17,7 +17,7 @@ const points = [
   { date: "2026-02-01", value: 120 }
 ];
 
-test("previous-session change uses the prior observation", () => {
+test("24-hour change uses the prior observation", () => {
   const change = getChange(points, 1);
   assert.equal(change.baselineDate, "2026-01-15");
   assert.equal(change.latestDate, "2026-02-01");
@@ -31,6 +31,18 @@ test("7-day and 30-day changes use the latest observation on or before the targe
   assert.equal(week.baselineDate, "2026-01-15");
   assert.equal(month.baselineDate, "2026-01-01");
   assert.equal(month.percent, 20);
+});
+
+test("getMetrics uses an actual 31-day baseline for the month indicator", () => {
+  const monthlyPoints = [
+    { date: "2026-01-01", value: 100 },
+    { date: "2026-01-02", value: 105 },
+    { date: "2026-02-01", value: 120 }
+  ];
+  const current = getMetrics(monthlyPoints);
+  assert.equal(current.month.baselineDate, "2026-01-01");
+  assert.equal(current.month.percent, 20);
+  assert.equal(getChange(monthlyPoints, 30).baselineDate, "2026-01-02");
 });
 
 test("changes are null when history is insufficient", () => {

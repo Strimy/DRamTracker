@@ -22,9 +22,9 @@ test("generated data contains all series with usable recent history", () => {
   for (const series of data.series) {
     assert.ok(series.points.length >= 30, `${series.id} has enough backfill`);
     const metrics = getMetrics(series.points);
-    assert.ok(metrics.day, `${series.id} has a previous-session change`);
+    assert.ok(metrics.day, `${series.id} has a 24-hour change`);
     assert.ok(metrics.week, `${series.id} has a 7-day change`);
-    assert.ok(metrics.month, `${series.id} has a 30-day change`);
+    assert.ok(metrics.month, `${series.id} has a 31-day change`);
   }
 });
 

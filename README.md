@@ -23,8 +23,8 @@ Then open `http://127.0.0.1:8080`. The page reads `window.DRAM_PRICES` from `fro
 
 The dashboard includes:
 
-- Current price and previous-session, 7-day, and 30-day movements for each series.
-- Selectable DDR5, DDR4 market, and GDDR6 series.
+- Current price and 24-hour, 7-day, and 31-day movements for each series.
+- Selectable DDR5, DDR4 8Gb, and GDDR6 series.
 - An interactive SVG chart with 7-day, 30-day, 90-day, and full-history ranges.
 - A recent-session table and per-observation source attribution.
 
@@ -72,19 +72,19 @@ The workflow needs the default `GITHUB_TOKEN` with `contents: write` and `pull-r
 
 ## Movement calculations
 
-- **Previous session:** latest observation versus the immediately preceding recorded observation, including across weekends and market holidays.
-- **7 days / 30 days:** latest observation versus the latest observation on or before the corresponding calendar-day target.
+- **24 hours:** latest observation versus the latest observation on or before the 24-hour target; weekends and market holidays use the most recent prior session.
+- **7 days / 31 days:** latest observation versus the latest observation on or before the corresponding calendar-day target.
 - **Chart ranges:** calendar-day cutoffs relative to the latest observation; **All** includes the complete stored history.
 
-## Stylesheet cache invalidation
+## Asset cache invalidation
 
-`frontend/index.html` references `styles.css` with a `?v=` query containing the first 16 hexadecimal characters of the file's SHA-256 hash. After every edit to `frontend/styles.css`, run:
+`frontend/index.html` references `styles.css`, `metrics.js`, and `app.js` with a `?v=` query containing the first 16 hexadecimal characters of each file's SHA-256 hash. After every edit to those assets, run:
 
 ```bash
 npm run assets:update
 ```
 
-Commit the resulting `frontend/index.html` change with the CSS. `npm test` and `npm run check` fail when the hash is stale, so CI prevents an outdated cache key from being merged.
+Commit the resulting `frontend/index.html` change with the assets. `npm test` and `npm run check` fail when any hash is stale, so CI prevents outdated cache keys from being merged.
 
 GitHub Pages currently sends `Cache-Control: max-age=600` for both HTML and CSS. A browser can therefore use the previous HTML for up to 10 minutes after deployment. Once it fetches the updated HTML, the new content-hashed CSS URL bypasses every previously cached stylesheet. A single hard refresh immediately after deployment avoids that HTML-cache delay.
 

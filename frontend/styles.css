@@ -735,14 +735,37 @@ td:first-child {
   }
 
   .card-price-line > span {
-    font-size: 0.68rem;
+    display: none;
   }
 
   .card-index,
   .card-date,
-  .card-unit,
-  .mini-changes {
+  .card-unit {
     display: none;
+  }
+
+  .mini-changes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  .mini-change {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mini-change > span {
+    font-size: 0.56rem;
+  }
+
+  .mini-change strong {
+    font-size: 0.62rem;
   }
 
   .chart-panel {

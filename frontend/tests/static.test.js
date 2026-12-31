@@ -18,9 +18,13 @@ test("every JavaScript element reference exists in the HTML", () => {
 
 test("the page loads only local classic scripts in dependency order", () => {
   const sources = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((match) => match[1]);
-  assert.deepEqual(sources, ["./data/prices.js", "./metrics.js", "./app.js"]);
+  assert.deepEqual(sources.map((source) => source.split("?")[0]), ["./data/prices.js", "./metrics.js", "./app.js"]);
+  assert.equal(sources[0], "./data/prices.js");
+  assert.match(sources[1], /^\.\/metrics\.js\?v=[a-f0-9]{16}$/);
+  assert.match(sources[2], /^\.\/app\.js\?v=[a-f0-9]{16}$/);
   for (const source of sources) {
-    assert.ok(fs.existsSync(path.join(frontendDirectory, source)), source);
+    const pathname = source.split("?")[0];
+    assert.ok(fs.existsSync(path.join(frontendDirectory, pathname)), source);
   }
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css\?v=[a-f0-9]{16}">/);
 });
@@ -34,14 +38,18 @@ test("mobile chart shows the full range without horizontal clipping", () => {
   assert.ok(!priceChart || !/min-width/.test(priceChart[1]));
 });
 
-test("market selector keeps three compact cards in one mobile row", () => {
+test("market selector keeps three cards and all variations in one mobile row", () => {
   const tabletStyles = css.split("@media (max-width: 850px)")[1].split("@media (max-width: 600px)")[0];
   const mobileStyles = css.split("@media (max-width: 600px)")[1];
   const mobileGrid = mobileStyles.match(/\.series-grid\s*\{([^}]*)\}/);
   assert.ok(mobileGrid);
   assert.match(mobileGrid[1], /grid-template-columns:\s*repeat\(3,/);
   assert.doesNotMatch(tabletStyles, /\.series-grid,\s*\.movement-grid\s*\{[^}]*grid-template-columns:\s*1fr/);
-  assert.match(mobileStyles, /\.mini-changes\s*\{\s*display:\s*none;/);
+  assert.match(mobileStyles, /\.mini-changes\s*\{[^}]*display:\s*grid;/);
+  assert.match(mobileStyles, /\.mini-change\s*\{[^}]*display:\s*flex;/);
+  assert.match(app, /makeMiniChange\("24h", current\.day\)/);
+  assert.match(app, /makeMiniChange\("7d", current\.week\)/);
+  assert.match(app, /makeMiniChange\("31d", current\.month\)/);
 });
 
 test("chart header keeps market and price on one line without visible subtitles", () => {

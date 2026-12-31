@@ -65,7 +65,7 @@
       latest: normalized[normalized.length - 1] || null,
       day: getChange(normalized, 1),
       week: getChange(normalized, 7),
-      month: getChange(normalized, 30)
+      month: getChange(normalized, 31)
     };
   }
 
