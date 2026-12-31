@@ -32,7 +32,6 @@ function updateData(existing, observations, updatedAt) {
       description: config.description,
       unit: config.unit,
       color: config.color,
-      notice: config.notice || "",
       points: mergePoints(current.points, [observation])
     };
   });

@@ -43,7 +43,6 @@ function makeExistingData() {
       description: config.description,
       unit: config.unit,
       color: config.color,
-      notice: config.notice || "",
       points: [
         { date: "2026-12-29", source: "ddrwatcher", value: 40 },
         { date: "2026-12-30", source: "ddrwatcher", value: 41 }

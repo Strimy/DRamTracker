@@ -22,7 +22,6 @@ test("updateData merges current prices and advances updatedAt", async () => {
   assert.equal(result.data.series[0].points[2].value, 47.729);
   assert.equal(result.data.series[1].points[2].value, 37.4);
   assert.equal(result.data.series[1].points[2].source, "dramexchange");
-  assert.match(result.data.series[1].notice, /compare different series/);
   assert.equal(result.data.series[2].points[0].date, "2026-12-21");
 });
 

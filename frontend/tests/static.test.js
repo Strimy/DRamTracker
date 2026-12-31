@@ -61,10 +61,9 @@ test("chart header keeps market and price on one line without visible subtitles"
   assert.match(mobileStyles, /\.chart-current\s*\{[^}]*justify-items:\s*end;/);
 });
 
-test("mixed-source notices wrap instead of being clipped", () => {
-  assert.match(app, /series\.notice/);
-  assert.match(css, /\.chart-toolbar-notice\s*\{[^}]*flex-direction:\s*column;/);
-  assert.match(css, /\.source-link-notice\s*\{[^}]*white-space:\s*normal;/);
+test("market source subtitles stay consistent", () => {
+  assert.doesNotMatch(app, /series\.notice|source-link-notice|chart-toolbar-notice/);
+  assert.doesNotMatch(css, /\.source-link-notice|\.chart-toolbar-notice/);
 });
 
 test("duplicate movement and method sections stay removed", () => {

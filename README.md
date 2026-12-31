@@ -53,10 +53,10 @@ npm run update
 | Series | Historical data | Current data |
 | --- | --- | --- |
 | DDR5 16Gb (2Gx8) 4800/5600 | DDRWatcher `ddr5_chip_spot` | DRAMeXchange session average for the same product |
-| DDR4 8Gb (1Gx8) 3200 current + DDRWatcher market history | DDRWatcher `ddr4_chip_spot` | DRAMeXchange session average for the exact `DDR4 8Gb (1Gx8) 3200` row |
+| DDR4 8Gb (1Gx8) 3200 | DDRWatcher `ddr4_chip_spot` | DRAMeXchange session average for the exact `DDR4 8Gb (1Gx8) 3200` row |
 | GDDR6 8Gb | DDRWatcher `gddr6_spot` | DRAMeXchange session average for the same product |
 
-DDR4 now uses the exact DRAMeXchange product for current observations while retaining DDRWatcher's separate market series for older points. The dashboard displays an explicit mixed-history notice because client-side changes across that source boundary compare different series. DRAMeXchange can publish a product timestamp older than the collection day; the collector preserves that timestamp instead of treating a stale quote as a new observation.
+DDR4 uses the same backfill/current-source structure as the other series: stored DDRWatcher history and an exact DRAMeXchange row for current observations. Variations are calculated client-side from the stored daily prices. DRAMeXchange can publish a product timestamp older than the collection day; the collector preserves that timestamp instead of treating a stale quote as a new observation.
 
 Historical data: [DDRWatcher](https://ddrwatcher.com/). Current exact-product data: [DRAMeXchange](https://www.dramexchange.com/). Prices are spot chip or source-series values in USD, not retail memory-kit prices.
 

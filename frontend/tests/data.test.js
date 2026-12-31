@@ -38,11 +38,12 @@ test("generated data preserves source attribution", () => {
   assert.ok(data.series[2].points.some((point) => point.source === "dramexchange"));
 });
 
-test("DDR4 labels its exact current product and mixed historical sources", () => {
+test("DDR4 uses its exact current product with the standard source layout", () => {
   const series = data.series.find((candidate) => candidate.id === "ddr4_market");
   const latest = series.points[series.points.length - 1];
   assert.equal(series.name, "DDR4 8Gb (1Gx8) 3200");
+  assert.equal(series.description, "DDR4 8Gb (1Gx8) 3200");
   assert.equal(latest.source, "dramexchange");
   assert.ok(series.points.slice(0, -1).some((point) => point.source === "ddrwatcher"));
-  assert.match(series.notice, /compare different series/);
+  assert.equal(series.notice, undefined);
 });

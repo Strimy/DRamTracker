@@ -46,5 +46,4 @@ test("DDR4 configuration labels its exact current product and separate history",
   assert.equal(config.current.item, "DDR4 8Gb (1Gx8) 3200");
   assert.equal(config.history.source, "ddrwatcher");
   assert.equal(config.history.series, "ddr4_chip_spot");
-  assert.match(config.notice, /compare different series/);
 });

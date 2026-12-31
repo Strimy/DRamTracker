@@ -24,10 +24,9 @@ const SERIES = [
     id: "ddr4_market",
     name: "DDR4 8Gb (1Gx8) 3200",
     shortName: "DDR4",
-    description: "Current: exact DRAMeXchange product · Older history: DDRWatcher market series",
+    description: "DDR4 8Gb (1Gx8) 3200",
     unit: "USD / chip",
     color: "#9baef8",
-    notice: "Mixed history: current = exact DRAMeXchange DDR4 8Gb (1Gx8) 3200; older points = DDRWatcher market series. Changes across that boundary compare different series.",
     history: { source: "ddrwatcher", series: "ddr4_chip_spot" },
     current: { source: "dramexchange", item: "DDR4 8Gb (1Gx8) 3200" }
   },
