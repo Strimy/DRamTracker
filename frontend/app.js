@@ -157,7 +157,8 @@
       changes.append(
         makeMiniChange("24h", current.day),
         makeMiniChange("7d", current.week),
-        makeMiniChange("31d", current.month)
+        makeMiniChange("31d", current.month),
+        makeMiniChange("1y", current.year)
       );
 
       button.append(

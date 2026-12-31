@@ -23,7 +23,7 @@ Then open `http://127.0.0.1:8080`. The page reads `window.DRAM_PRICES` from `fro
 
 The dashboard includes:
 
-- **Chips** and **Modules** tabs with current prices and 24-hour, 7-day, and 31-day movements.
+- **Chips** and **Modules** tabs with current prices and 24-hour, 7-day, 31-day, and 1-year movements.
 - Selectable DDR5, DDR4 8Gb, GDDR6, DDR5 UDIMM, DDR5 RDIMM, and DDR4 UDIMM series.
 - An interactive SVG chart with 7-day, 30-day, 90-day, and full-history ranges.
 - A recent-session table and per-observation source attribution.
@@ -94,6 +94,7 @@ To move the latest data back into the code branch, a maintainer can manually mer
 
 - **24 hours:** latest observation versus the latest observation on or before the 24-hour target; weekends and market holidays use the most recent prior session.
 - **7 days / 31 days:** latest observation versus the latest observation on or before the corresponding calendar-day target.
+- **1 year:** latest observation versus the latest observation on or before the 365-day target. The indicator shows `—` when that baseline does not exist.
 - **Chart ranges:** calendar-day cutoffs relative to the latest observation; **All** includes the complete stored history.
 
 ## Asset cache invalidation

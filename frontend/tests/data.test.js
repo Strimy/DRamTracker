@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { getMetrics } = require("../metrics.js");
+const { getMetrics, shiftDate } = require("../metrics.js");
 
 const dataPath = path.join(__dirname, "..", "data", "prices.js");
 const sandbox = { window: {} };
@@ -26,6 +26,20 @@ test("generated data contains every chip series with usable recent history", () 
     assert.ok(metrics.day, `${series.id} has a 24-hour change`);
     assert.ok(metrics.week, `${series.id} has a 7-day change`);
     assert.ok(metrics.month, `${series.id} has a 31-day change`);
+  }
+});
+
+test("generated 1-year indicators require an actual 365-day baseline", () => {
+  for (const series of data.series) {
+    const current = getMetrics(series.points);
+    const target = shiftDate(current.latest.date, -365);
+    const hasBaseline = series.points.some((point) => point.date <= target);
+    if (hasBaseline) {
+      assert.ok(current.year, `${series.id} has a 1-year change`);
+      assert.ok(current.year.baselineDate <= target);
+    } else {
+      assert.equal(current.year, null, `${series.id} does not fabricate a 1-year baseline`);
+    }
   }
 });
 
