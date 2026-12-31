@@ -1,7 +1,7 @@
 window.DRAM_PRICES = {
   "version": 1,
   "currency": "USD",
-  "updatedAt": "2026-12-31T12:34:32.224Z",
+  "updatedAt": "2026-12-31T13:20:31.469Z",
   "sources": {
     "dramexchange": {
       "name": "DRAMeXchange",
@@ -15,6 +15,7 @@ window.DRAM_PRICES = {
   "series": [
     {
       "id": "ddr5_16gb",
+      "category": "chips",
       "name": "DDR5 16Gb",
       "shortName": "DDR5",
       "description": "DDR5 16Gb (2Gx8) 4800/5600",
@@ -1151,6 +1152,7 @@ window.DRAM_PRICES = {
     },
     {
       "id": "ddr4_market",
+      "category": "chips",
       "name": "DDR4 8Gb (1Gx8) 3200",
       "shortName": "DDR4",
       "description": "DDR4 8Gb (1Gx8) 3200",
@@ -2287,6 +2289,7 @@ window.DRAM_PRICES = {
     },
     {
       "id": "gddr6_8gb",
+      "category": "chips",
       "name": "GDDR6 8Gb",
       "shortName": "GDDR6",
       "description": "GDDR6 8Gb graphics memory",
@@ -3418,6 +3421,57 @@ window.DRAM_PRICES = {
           "date": "2026-12-31",
           "source": "ddrwatcher",
           "value": 12.731
+        }
+      ]
+    },
+    {
+      "id": "ddr5_udimm_16gb",
+      "category": "modules",
+      "name": "DDR5 UDIMM 16GB",
+      "shortName": "DDR5 UDIMM",
+      "description": "DDR5 UDIMM 16GB 4800/5600",
+      "unit": "USD / module",
+      "color": "#72dfc0",
+      "points": [
+        {
+          "date": "2026-12-21",
+          "observedAt": "2026-12-21T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 243.267
+        }
+      ]
+    },
+    {
+      "id": "ddr5_rdimm_32gb",
+      "category": "modules",
+      "name": "DDR5 RDIMM 32GB",
+      "shortName": "DDR5 RDIMM",
+      "description": "DDR5 RDIMM 32GB 4800/5600",
+      "unit": "USD / module",
+      "color": "#f3b75f",
+      "points": [
+        {
+          "date": "2026-12-21",
+          "observedAt": "2026-12-21T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 1235
+        }
+      ]
+    },
+    {
+      "id": "ddr4_udimm_16gb",
+      "category": "modules",
+      "name": "DDR4 UDIMM 16GB",
+      "shortName": "DDR4 UDIMM",
+      "description": "DDR4 UDIMM 16GB 3200",
+      "unit": "USD / module",
+      "color": "#9baef8",
+      "points": [
+        {
+          "date": "2026-12-21",
+          "observedAt": "2026-12-21T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 161.436
         }
       ]
     }

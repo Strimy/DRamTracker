@@ -4,7 +4,7 @@ const { fetchDdrWatcherPayload, getDdrWatcherPoints } = require("./src/sources")
 
 function buildBackfill(payload, updatedAt) {
   const pointsById = new Map(
-    SERIES.map((config) => [
+    SERIES.filter((config) => config.history).map((config) => [
       config.id,
       getDdrWatcherPoints(payload, config.history.series)
     ])

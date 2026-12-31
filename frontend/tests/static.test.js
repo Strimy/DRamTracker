@@ -72,3 +72,20 @@ test("duplicate movement and method sections stay removed", () => {
   assert.doesNotMatch(app, /renderMovement|movementGrid|makeMovementCard/);
   assert.doesNotMatch(css, /\.movement-grid|\.movement-card|\.method-note/);
 });
+
+test("category tabs filter cards and remain usable on mobile", () => {
+  assert.match(html, /id="market-tabs" class="market-tabs" role="tablist"/);
+  assert.match(html, /id="market-panel" class="overview-section" role="tabpanel"/);
+  assert.match(app, /metrics\.filterByCategory\(data\.series, state\.category\)/);
+  assert.match(app, /button\.dataset\.category = category\.id/);
+  assert.match(app, /setAttribute\("role", "tab"\)/);
+  assert.match(app, /event\.key !== "ArrowLeft" && event\.key !== "ArrowRight"/);
+  assert.match(css, /\.market-tab\[aria-selected="true"\]/);
+  const mobileStyles = css.split("@media (max-width: 600px)")[1];
+  assert.match(mobileStyles, /\.market-tabs\s*\{[^}]*display:\s*flex;/);
+  assert.match(mobileStyles, /\.market-tab\s*\{[^}]*flex:\s*1;/);
+});
+
+test("single-observation series retain a recent price row", () => {
+  assert.match(app, /Math\.max\(0, series\.points\.length - 7\)/);
+});

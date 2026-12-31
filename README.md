@@ -23,10 +23,11 @@ Then open `http://127.0.0.1:8080`. The page reads `window.DRAM_PRICES` from `fro
 
 The dashboard includes:
 
-- Current price and 24-hour, 7-day, and 31-day movements for each series.
-- Selectable DDR5, DDR4 8Gb, and GDDR6 series.
+- **Chips** and **Modules** tabs with current prices and 24-hour, 7-day, and 31-day movements.
+- Selectable DDR5, DDR4 8Gb, GDDR6, DDR5 UDIMM, DDR5 RDIMM, and DDR4 UDIMM series.
 - An interactive SVG chart with 7-day, 30-day, 90-day, and full-history ranges.
 - A recent-session table and per-observation source attribution.
+- Empty variations and chart states when a new module series does not have enough history yet.
 
 Deploy the contents of `frontend/` to any static host. If deployment follows `main`, merge the automated pricing pull request to publish new data.
 
@@ -39,26 +40,32 @@ npm run backfill
 npm run update
 ```
 
-`backfill` retrieves all available daily DDRWatcher series and replaces the generated dataset. Run `update` afterward to merge current DRAMeXchange observations. `update` can also run on its own for daily collection:
+`backfill` retrieves the available daily DDRWatcher chip series and replaces the generated dataset with those histories. Run `update` afterward to merge current DRAMeXchange observations and append current-only module series. Because backfill replaces the dataset, it also resets accumulated module history; use `update` alone for routine collection.
 
 - Same-day observations replace earlier backfill values, allowing a direct source to take precedence.
 - Dates are sorted and deduplicated.
 - DRAMeXchange GMT+8 timestamps are converted to UTC before assigning an observation date.
+- New module series start with their first direct observation; missing chip history is still rejected.
 - Invalid prices, missing products, malformed timestamps, and inconsistent series are rejected.
 - The output is written atomically.
 - A no-op run preserves `updatedAt` and leaves the file unchanged.
 
 ### Series and sources
 
-| Series | Historical data | Current data |
-| --- | --- | --- |
-| DDR5 16Gb (2Gx8) 4800/5600 | DDRWatcher `ddr5_chip_spot` | DRAMeXchange session average for the same product |
-| DDR4 8Gb (1Gx8) 3200 | DDRWatcher `ddr4_chip_spot` | DRAMeXchange session average for the exact `DDR4 8Gb (1Gx8) 3200` row |
-| GDDR6 8Gb | DDRWatcher `gddr6_spot` | DRAMeXchange session average for the same product |
+| Tab | Series | Historical data | Current data |
+| --- | --- | --- | --- |
+| Chips | DDR5 16Gb (2Gx8) 4800/5600 | DDRWatcher `ddr5_chip_spot` | DRAMeXchange session average for the same product |
+| Chips | DDR4 8Gb (1Gx8) 3200 | DDRWatcher `ddr4_chip_spot` | DRAMeXchange session average for the exact `DDR4 8Gb (1Gx8) 3200` row |
+| Chips | GDDR6 8Gb | DDRWatcher `gddr6_spot` | DRAMeXchange session average for the same product |
+| Modules | DDR5 UDIMM 16GB 4800/5600 | Starts with the first direct observation | DRAMeXchange session average for the exact module row |
+| Modules | DDR5 RDIMM 32GB 4800/5600 | Starts with the first direct observation | DRAMeXchange session average for the exact module row |
+| Modules | DDR4 UDIMM 16GB 3200 | Starts with the first direct observation | DRAMeXchange session average for the exact module row |
 
-DDR4 uses the same backfill/current-source structure as the other series: stored DDRWatcher history and an exact DRAMeXchange row for current observations. Variations are calculated client-side from the stored daily prices. DRAMeXchange can publish a product timestamp older than the collection day; the collector preserves that timestamp instead of treating a stale quote as a new observation.
+DDR4 uses the same backfill/current-source structure as the other chip series: stored DDRWatcher history and an exact DRAMeXchange row for current observations. Variations are calculated client-side from the stored daily prices. DRAMeXchange can publish a product timestamp older than the collection day; the collector preserves that timestamp instead of treating a stale quote as a new observation.
 
-Historical data: [DDRWatcher](https://ddrwatcher.com/). Current exact-product data: [DRAMeXchange](https://www.dramexchange.com/). Prices are spot chip or source-series values in USD, not retail memory-kit prices.
+DDRWatcher does not expose daily module series through its public API. Module history therefore starts with the latest available DRAMeXchange observation and accumulates through scheduled updates. Chip history and weekly module averages are never substituted; until enough module observations exist, variations show `—` and the chart shows its empty state.
+
+Historical chip data: [DDRWatcher](https://ddrwatcher.com/). Current exact-product chip and module data: [DRAMeXchange](https://www.dramexchange.com/). Prices are USD session averages or source-series values; chip and module histories are kept separate, and module prices are not retail memory-kit quotes.
 
 ## Scheduled updates
 
@@ -95,4 +102,4 @@ npm test
 npm run check
 ```
 
-The tests cover HTML parsing, GMT+8 conversion, DDRWatcher mapping, data validation, atomic JavaScript round-trips, same-day merging, no-op updates, frontend movement calculations, chart ranges, and the generated dataset. Network access is only used by the explicit backfill/update commands, not by the test suite.
+The tests cover HTML parsing, GMT+8 conversion, DDRWatcher mapping, exact module rows, category validation and filtering, current-only series insertion, data validation, atomic JavaScript round-trips, same-day merging, no-op updates, frontend movement calculations, chart ranges, tab markup, and the generated dataset. Network access is only used by the explicit backfill/update commands, not by the test suite.

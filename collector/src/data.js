@@ -39,6 +39,9 @@ function validateData(data) {
         throw new Error(`Series ${series.id} has an invalid ${field}`);
       }
     }
+    if (series.category !== undefined && !["chips", "modules"].includes(series.category)) {
+      throw new Error(`Series ${series.id} has an invalid category`);
+    }
     if (!Array.isArray(series.points) || series.points.length === 0) {
       throw new Error(`Series ${series.id} has no price points`);
     }
@@ -73,8 +76,9 @@ function createData(pointsById, updatedAt) {
     currency: "USD",
     updatedAt,
     sources: SOURCES,
-    series: SERIES.map((config) => ({
+    series: SERIES.filter((config) => config.history).map((config) => ({
       id: config.id,
+      category: config.category,
       name: config.name,
       shortName: config.shortName,
       description: config.description,

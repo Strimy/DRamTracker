@@ -26,6 +26,12 @@ function makeHtml() {
         <tr><td>GDDR5 8Gb</td><td>17.50</td><td>10.80</td><td>17.50</td><td>10.80</td><td>12.427</td></tr>
         <tr><td>GDDR6&nbsp; 8Gb</td><td>18.00</td><td>11.00</td><td>18.00</td><td>11.00</td><td>12.731</td></tr>
       </tbody></table>
+      <table><tbody id="tb_ModuleSpotPrice">
+        <tr><td>Item</td><td>Weekly High</td><td>Weekly Low</td><td>Session High</td><td>Session Low</td><td>Session Average</td><td>Average Change</td><td></td></tr>
+        <tr><td>DDR5 UDIMM 16GB 4800/5600</td><td>276.00</td><td>225.00</td><td>276.00</td><td>225.00</td><td>243.267</td><td>-0.14 %</td><td></td></tr>
+        <tr><td>DDR5 RDIMM 32GB 4800/5600</td><td>1300.00</td><td>1100.00</td><td>1300.00</td><td>1100.00</td><td>1235.000</td><td>-6.44 %</td><td></td></tr>
+        <tr><td>DDR4 UDIMM 16GB 3200</td><td>175.00</td><td>150.00</td><td>175.00</td><td>150.00</td><td>161.436</td><td>-0.38 %</td><td></td></tr>
+      </tbody></table>
     </body></html>
   `;
 }
@@ -36,8 +42,9 @@ function makeExistingData() {
     currency: "USD",
     updatedAt: "2026-12-30T12:00:00.000Z",
     sources: SOURCES,
-    series: SERIES.map((config) => ({
+    series: SERIES.filter((config) => config.history).map((config) => ({
       id: config.id,
+      category: config.category,
       name: config.name,
       shortName: config.shortName,
       description: config.description,

@@ -10,16 +10,17 @@ const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(dataPath, "utf8"), sandbox);
 const data = sandbox.window.DRAM_PRICES;
 
-test("generated data contains all series with usable recent history", () => {
+test("generated data contains every chip series with usable recent history", () => {
   assert.equal(data.version, 1);
   assert.equal(data.currency, "USD");
-  assert.deepEqual(Array.from(data.series, (series) => series.id), [
+  const chips = data.series.filter((series) => series.category === "chips");
+  assert.deepEqual(Array.from(chips, (series) => series.id), [
     "ddr5_16gb",
     "ddr4_market",
     "gddr6_8gb"
   ]);
 
-  for (const series of data.series) {
+  for (const series of chips) {
     assert.ok(series.points.length >= 30, `${series.id} has enough backfill`);
     const metrics = getMetrics(series.points);
     assert.ok(metrics.day, `${series.id} has a 24-hour change`);
@@ -34,8 +35,30 @@ test("generated data preserves source attribution", () => {
       assert.ok(data.sources[point.source], `${series.id} has a known source`);
     }
   }
-  assert.ok(data.series[0].points.some((point) => point.source === "dramexchange"));
-  assert.ok(data.series[2].points.some((point) => point.source === "dramexchange"));
+  const ddr5 = data.series.find((series) => series.id === "ddr5_16gb");
+  const gddr6 = data.series.find((series) => series.id === "gddr6_8gb");
+  assert.ok(ddr5.points.some((point) => point.source === "dramexchange"));
+  assert.ok(gddr6.points.some((point) => point.source === "dramexchange"));
+});
+
+test("module series contain only their own direct observations", () => {
+  const modules = data.series.filter((series) => series.category === "modules");
+  assert.deepEqual(Array.from(modules, (series) => series.id), [
+    "ddr5_udimm_16gb",
+    "ddr5_rdimm_32gb",
+    "ddr4_udimm_16gb"
+  ]);
+  for (const series of modules) {
+    assert.equal(series.unit, "USD / module");
+    assert.ok(series.points.length >= 1);
+    assert.ok(series.points.every((point) => point.source === "dramexchange"));
+    if (series.points.length === 1) {
+      const metrics = getMetrics(series.points);
+      assert.equal(metrics.day, null);
+      assert.equal(metrics.week, null);
+      assert.equal(metrics.month, null);
+    }
+  }
 });
 
 test("DDR4 uses its exact current product with the standard source layout", () => {
