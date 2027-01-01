@@ -60,20 +60,21 @@ npm run update
 - The output is written atomically.
 - A no-op run preserves `updatedAt` and leaves the file unchanged.
 
-### Monthly module backfill from Wayback Machine
+### Monthly backfill from Wayback Machine
 
-The module series normally accumulate daily observations. To add archived 2026 observations, preview the backfill first and then run it without `--dry-run`:
+Module series normally accumulate daily observations, and chip series start when the stored DDRWatcher history begins. To add archived observations, preview the backfill first and then run it without `--dry-run`:
 
 ```bash
-npm run backfill:modules -- --year 2026 --dry-run
-npm run backfill:modules -- --year 2026
+npm run backfill:wayback -- --from 2025-09 --to 2026-01 --category chips --dry-run
+npm run backfill:wayback -- --from 2025-09 --to 2026-01 --category chips
 ```
 
-The year defaults to the current UTC year. The command:
+The range defaults to the current UTC year; `--year YYYY` selects a single calendar year. `--category` accepts `chips`, `modules` (the default), or `all`. The command:
 
-- Queries the Wayback CDX API for the DRAMeXchange homepage and selects the latest capture in each capture month.
-- Skips module rows missing from a capture with a warning; months without captures produce no points. A capture with invalid module rows still aborts before anything is written.
-- Uses DRAMeXchange's actual `Last Update` timestamp, then keeps at most one observation per actual source month and excludes source dates outside the requested year.
+- Queries the Wayback CDX API for the DRAMeXchange homepage and selects the latest capture in each capture month of the range.
+- Skips series rows missing from a capture with a warning; months without captures produce no points. A capture with invalid rows still aborts before anything is written.
+- Matches historical DRAMeXchange item names recorded as `current.aliases` in `collector/src/config.js` (DDR5 16G was renamed to DDR5 16Gb in early 2026).
+- Uses DRAMeXchange's actual `Last Update` timestamp, then keeps at most one observation per actual source month within the range.
 - Preserves every existing daily observation. A direct same-day observation takes precedence over an archived copy.
 - Keeps `source: "dramexchange"` and adds `archiveUrl` and `capturedAt` provenance to each archived point.
 - Sends snapshot requests sequentially with a one-second pause and does not automatically retry HTTP errors. If Wayback returns HTTP 429, rerun later from a network where access is allowed.

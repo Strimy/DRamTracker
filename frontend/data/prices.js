@@ -1,7 +1,7 @@
 window.DRAM_PRICES = {
   "version": 1,
   "currency": "USD",
-  "updatedAt": "2026-12-31T21:43:39.584Z",
+  "updatedAt": "2027-01-01T08:54:45.713Z",
   "sources": {
     "dramexchange": {
       "name": "DRAMeXchange",
@@ -22,6 +22,38 @@ window.DRAM_PRICES = {
       "unit": "USD / chip",
       "color": "#72dfc0",
       "points": [
+        {
+          "date": "2025-09-19",
+          "observedAt": "2025-09-19T10:10:00.000Z",
+          "source": "dramexchange",
+          "value": 6.844,
+          "archiveUrl": "https://web.archive.org/web/20250920081605id_/https://dramexchange.com/",
+          "capturedAt": "2025-09-20T08:16:05.000Z"
+        },
+        {
+          "date": "2025-10-30",
+          "observedAt": "2025-10-30T10:10:00.000Z",
+          "source": "dramexchange",
+          "value": 15.215,
+          "archiveUrl": "https://web.archive.org/web/20251031012908id_/https://dramexchange.com/",
+          "capturedAt": "2025-10-31T01:29:08.000Z"
+        },
+        {
+          "date": "2025-11-28",
+          "observedAt": "2025-11-28T10:10:00.000Z",
+          "source": "dramexchange",
+          "value": 27.167,
+          "archiveUrl": "https://web.archive.org/web/20251129174927id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-11-29T17:49:27.000Z"
+        },
+        {
+          "date": "2025-12-29",
+          "observedAt": "2025-12-29T10:10:00.000Z",
+          "source": "dramexchange",
+          "value": 28.226,
+          "archiveUrl": "https://web.archive.org/web/20251229132215id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-12-29T13:22:15.000Z"
+        },
         {
           "date": "2026-01-23",
           "source": "ddrwatcher",
@@ -1160,6 +1192,38 @@ window.DRAM_PRICES = {
       "color": "#9baef8",
       "points": [
         {
+          "date": "2025-09-19",
+          "observedAt": "2025-09-19T10:10:00.000Z",
+          "source": "dramexchange",
+          "value": 5.756,
+          "archiveUrl": "https://web.archive.org/web/20250920081605id_/https://dramexchange.com/",
+          "capturedAt": "2025-09-20T08:16:05.000Z"
+        },
+        {
+          "date": "2025-10-30",
+          "observedAt": "2025-10-30T10:10:00.000Z",
+          "source": "dramexchange",
+          "value": 9.883,
+          "archiveUrl": "https://web.archive.org/web/20251031012908id_/https://dramexchange.com/",
+          "capturedAt": "2025-10-31T01:29:08.000Z"
+        },
+        {
+          "date": "2025-11-28",
+          "observedAt": "2025-11-28T10:10:00.000Z",
+          "source": "dramexchange",
+          "value": 15.9,
+          "archiveUrl": "https://web.archive.org/web/20251129174927id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-11-29T17:49:27.000Z"
+        },
+        {
+          "date": "2025-12-29",
+          "observedAt": "2025-12-29T10:10:00.000Z",
+          "source": "dramexchange",
+          "value": 23.258,
+          "archiveUrl": "https://web.archive.org/web/20251229132215id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-12-29T13:22:15.000Z"
+        },
+        {
           "date": "2026-01-23",
           "source": "ddrwatcher",
           "value": 45.7625
@@ -2296,6 +2360,46 @@ window.DRAM_PRICES = {
       "unit": "USD / chip",
       "color": "#f3b75f",
       "points": [
+        {
+          "date": "2025-09-08",
+          "observedAt": "2025-09-08T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 2.613,
+          "archiveUrl": "https://web.archive.org/web/20250920081605id_/https://dramexchange.com/",
+          "capturedAt": "2025-09-20T08:16:05.000Z"
+        },
+        {
+          "date": "2025-10-20",
+          "observedAt": "2025-10-20T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 2.846,
+          "archiveUrl": "https://web.archive.org/web/20251031012908id_/https://dramexchange.com/",
+          "capturedAt": "2025-10-31T01:29:08.000Z"
+        },
+        {
+          "date": "2025-11-17",
+          "observedAt": "2025-11-17T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 3.708,
+          "archiveUrl": "https://web.archive.org/web/20251129174927id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-11-29T17:49:27.000Z"
+        },
+        {
+          "date": "2025-12-22",
+          "observedAt": "2025-12-22T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 5.221,
+          "archiveUrl": "https://web.archive.org/web/20251229132215id_/https://www.dramexchange.com/",
+          "capturedAt": "2025-12-29T13:22:15.000Z"
+        },
+        {
+          "date": "2026-01-19",
+          "observedAt": "2026-01-19T06:40:00.000Z",
+          "source": "dramexchange",
+          "value": 8.038,
+          "archiveUrl": "https://web.archive.org/web/20260126215753id_/https://www.dramexchange.com/",
+          "capturedAt": "2026-01-26T21:57:53.000Z"
+        },
         {
           "date": "2026-01-23",
           "source": "ddrwatcher",

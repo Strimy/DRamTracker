@@ -6,6 +6,7 @@
   "scripts": {
     "backfill": "node collector/backfill.js",
     "backfill:modules": "node collector/backfill-modules-wayback.js",
+    "backfill:wayback": "node collector/backfill-modules-wayback.js",
     "update": "node collector/update.js",
     "assets:update": "node collector/assets.js --write",
     "assets:check": "node collector/assets.js",

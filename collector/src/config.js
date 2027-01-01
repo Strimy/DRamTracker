@@ -19,7 +19,11 @@ const SERIES = [
     unit: "USD / chip",
     color: "#72dfc0",
     history: { source: "ddrwatcher", series: "ddr5_chip_spot" },
-    current: { source: "dramexchange", item: "DDR5 16Gb (2Gx8) 4800/5600" }
+    current: {
+      source: "dramexchange",
+      item: "DDR5 16Gb (2Gx8) 4800/5600",
+      aliases: ["DDR5 16G (2Gx8) 4800/5600"]
+    }
   },
   {
     id: "ddr4_market",
